@@ -116,7 +116,7 @@ export default function Navbar() {
             ? 'bg-white/90 backdrop-blur-sm'
             : 'bg-transparent'
         }`}>
-          <div className="container-x flex items-center justify-between px-4 py-3 sm:px-6 lg:px-12">
+          <div className="container-x flex items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             
             {/* Logo */}
             <button 
@@ -136,7 +136,7 @@ export default function Navbar() {
             </button>
 
             {/* Desktop Nav */}
-            <nav className="hidden items-center gap-1 xl:flex">
+            <nav className="hidden shrink-0 items-center 2xl:flex">
               {navLinks.map((l) => {
                 const hasSub = l.sub && l.sub.length > 0;
                 const isDropdownOpen = dropdown === l.label;
@@ -149,7 +149,7 @@ export default function Navbar() {
                       }}
                       onMouseEnter={() => hasSub && setDropdown(l.label)}
                       onMouseLeave={() => setDropdown(null)}
-                      className={`flex items-center gap-0.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${isActive(l.path) ? (isLight ? 'text-slate-900' : 'text-white') : (isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-300 hover:text-white')}`}
+                      className={`flex items-center gap-0.5 whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-medium transition-colors ${isActive(l.path) ? (isLight ? 'text-slate-900' : 'text-white') : (isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-300 hover:text-white')}`}
                     >
                       {l.label}
                       {hasSub && <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />}
@@ -181,13 +181,14 @@ export default function Navbar() {
             </nav>
 
             {/* Right actions */}
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               <button 
                 onClick={() => nav('/calculator')} 
-                className={`hidden lg:inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isLight ? 'text-cyber-600 hover:bg-cyber-50' : 'text-cyber-400 hover:bg-cyber-500/10'}`}
+                className={`hidden lg:inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${isLight ? 'text-cyber-600 hover:bg-cyber-50' : 'text-cyber-400 hover:bg-cyber-500/10'}`}
                 aria-label="Web Cost Calculator"
+                title="Web Cost Calculator"
               >
-                <Calculator className="h-4 w-4" /> Web Cost Calculator
+                <Calculator className="h-4 w-4" /> <span className="hidden min-[1800px]:inline">Web Cost Calculator</span>
               </button>
               <button 
                 onClick={toggle} 
@@ -207,21 +208,21 @@ export default function Navbar() {
 
               <button 
                 onClick={() => nav('/portal')} 
-                className={`hidden sm:inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${isLight ? 'border-slate-200 text-slate-700 hover:border-cyber-500 hover:text-cyber-500' : 'border-white/15 text-slate-300 hover:border-cyber-400/50 hover:text-white'}`}
+                className={`hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${isLight ? 'border-slate-200 text-slate-700 hover:border-cyber-500 hover:text-cyber-500' : 'border-white/15 text-slate-300 hover:border-cyber-400/50 hover:text-white'}`}
                 aria-label="Sign in"
               >
-                <LogIn className="h-4 w-4" /> Sign In
+                <LogIn className="h-4 w-4" /> <span className="2xl:max-[1799px]:hidden">Sign In</span>
               </button>
 
               <button 
                 onClick={() => nav('/contact')} 
-                className="hidden lg:inline-flex btn-primary text-sm"
+                className="hidden lg:inline-flex btn-primary whitespace-nowrap text-sm"
                 aria-label="Get a quote"
               >
                 Get a Quote →
               </button>
               <button 
-                className={`grid h-9 w-9 place-items-center rounded-lg border transition-colors xl:hidden ${isLight ? 'border-slate-200 text-slate-700' : 'border-white/10 text-white'}`} 
+                className={`grid h-9 w-9 place-items-center rounded-lg border transition-colors 2xl:hidden ${isLight ? 'border-slate-200 text-slate-700' : 'border-white/10 text-white'}`} 
                 onClick={() => setOpen((v) => !v)}
                 aria-label={open ? 'Close menu' : 'Open menu'}
               >
@@ -232,7 +233,7 @@ export default function Navbar() {
 
           {/* Mobile menu */}
           {open && (
-            <div className={`border-t xl:hidden ${isLight ? 'bg-white border-slate-100' : 'bg-navy-950/95 backdrop-blur-xl border-white/10'}`}>
+            <div className={`border-t 2xl:hidden ${isLight ? 'bg-white border-slate-100' : 'bg-navy-950/95 backdrop-blur-xl border-white/10'}`}>
               <div className="flex flex-col gap-1 px-5 py-4 max-h-[70vh] overflow-y-auto">
                 {navLinks.map((l) => {
                   const hasSub = l.sub && l.sub.length > 0;

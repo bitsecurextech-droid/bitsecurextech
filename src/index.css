@@ -115,7 +115,7 @@ html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
     @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-all duration-300 hover:border-cyber-500 hover:text-cyber-500 hover:scale-[1.02] active:scale-95;
   }
   .section-pad { @apply px-5 sm:px-8 lg:px-12 py-16 lg:py-24; }
-  .container-x { @apply mx-auto max-w-7xl; }
+  .container-x { @apply mx-auto max-w-7xl 2xl:max-w-[1440px] min-[1800px]:max-w-[1600px]; }
   .card-hover { @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl; }
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full border border-cyber-500/30 bg-cyber-500/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-cyber-400;

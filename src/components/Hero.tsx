@@ -100,7 +100,7 @@ function HeroVisual() {
       <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-cyber-500/15 to-electric-500/15 blur-2xl" />
 
       {/* Laptop */}
-      <div className="absolute left-1/2 top-0 w-[420px] -translate-x-1/2 animate-float">
+      <div className="absolute inset-x-0 top-0 mx-auto w-[420px] animate-float">
         <div className="rounded-t-xl border border-white/10 bg-navy-800 p-2.5 shadow-2xl shadow-cyber-500/20">
           <div className="flex gap-1.5 pb-2 pl-1">
             <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
