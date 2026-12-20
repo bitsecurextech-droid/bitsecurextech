@@ -371,6 +371,60 @@ export function HomePage() {
       </section>
 
       {/* ============================================================
+      SECTION 2B: CONTACT CTA BANNER
+      ============================================================ */}
+      <section className="section-dark py-10">
+        <div className="container-x">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl border border-cyber-500/30 bg-gradient-to-br from-cyber-500/15 via-navy-900 to-electric-500/15 p-8 shadow-[0_0_60px_rgba(0,230,118,0.15)] sm:p-10 lg:p-12">
+              <div className="pointer-events-none absolute inset-0 bg-grid opacity-20" />
+              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyber-500/20 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-electric-500/20 blur-3xl" />
+
+              <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+                <div className="text-center lg:text-left">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-cyber-500/40 bg-cyber-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyber-300">
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyber-400 opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-cyber-400" />
+                    </span>
+                    Now booking new projects
+                  </span>
+                  <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+                    Let's turn your idea into a <span className="gradient-text">secure, high-converting</span> website.
+                  </h2>
+                  <p className="mt-4 max-w-xl text-slate-300 lg:max-w-none">
+                    Tell us what you need. We'll reply within 24 hours with a clear plan and a free, no-obligation quote.
+                  </p>
+                  <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-300 lg:justify-start">
+                    <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyber-400" /> Free consultation</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyber-400" /> Reply within 24h</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyber-400" /> No obligation</li>
+                  </ul>
+                </div>
+
+                <div className="flex flex-col items-center gap-3 lg:items-end">
+                  <button
+                    onClick={() => nav('/contact')}
+                    className="btn-primary w-full justify-center px-8 py-4 text-base sm:w-auto"
+                  >
+                    Get My Free Quote <ArrowRight className="h-5 w-5" />
+                  </button>
+                  <button
+                    onClick={() => nav('/contact')}
+                    className="btn-ghost w-full justify-center sm:w-auto"
+                  >
+                    <Zap className="h-4 w-4" /> Book a Free Consultation
+                  </button>
+                  <p className="text-xs text-slate-400">Trusted by 100+ clients in 10+ countries</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ============================================================
       SECTION 3: CLIENT LOGOS
       ============================================================ */}
       <section className="section-white section-pad py-6">
