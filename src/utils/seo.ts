@@ -10,6 +10,7 @@ export interface SEOProps {
   publishedTime?: string;
   modifiedTime?: string;
   author?: string;
+  noindex?: boolean;
 }
 
 export const defaultSEO: SEOProps = {

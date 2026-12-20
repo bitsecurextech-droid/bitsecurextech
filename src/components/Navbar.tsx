@@ -47,7 +47,7 @@ const navLinks: DropdownLink[] = [
     { label: 'Cybersecurity', path: '/cybersecurity', icon: Shield },
     { label: 'Penetration Testing', path: '/penetration-testing', icon: Target },
   ]},
-  { label: 'Commerce', path: '/commerce', icon: ShoppingBag, sub: [
+  { label: 'Commerce', path: '/ecommerce-development', icon: ShoppingBag, sub: [
     { label: 'Ecommerce Development', path: '/ecommerce-development', icon: ShoppingBag },
     { label: 'Shopify Stores', path: '/shopify-stores', icon: Store },
     { label: 'Marketplace', path: '/marketplace', icon: Tags },

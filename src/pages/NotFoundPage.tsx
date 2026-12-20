@@ -1,4 +1,5 @@
 import { Link } from '../lib/router';
+import { SEO } from '../components/SEO';
 import {
   Home,
   Wrench,
@@ -95,6 +96,7 @@ const navGroups: NavGroup[] = [
 export function NotFoundPage() {
   return (
     <div className="pt-28 pb-20">
+      <SEO title="Page Not Found | BitSecureX Tech" description="The page you are looking for could not be found." noindex />
       {/* HERO */}
       <section className="section-pad pb-10">
         <div className="container-x text-center">

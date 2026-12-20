@@ -8,6 +8,7 @@ import { blogPosts, blogCategories } from '../lib/data';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/auth';
 import { Link, useNavigate } from '../lib/router';
+import { SEO } from '../components/SEO';
 import { MediaPickerModal } from '../components/admin/MediaPickerModal';
 
 type DBPost = {
@@ -198,6 +199,10 @@ export function BlogPage() {
 
   return (
     <div className="pt-28">
+      <SEO
+        title="Blog | Web, Security & Growth Insights | BitSecureX Tech"
+        description="Practical articles on web development, Shopify, SEO, digital marketing, AI automation and cybersecurity from the BitSecureX Tech team."
+      />
       <section className="section-pad pb-8">
         <div className="container-x text-center">
           <Reveal><span className="eyebrow">Insights</span></Reveal>

@@ -11,10 +11,20 @@ import { Reveal } from '../components/Reveal';
 import { SEO } from '../components/SEO';
 import { sendTelegram, formatLeadMessage } from '../lib/telegram';
 import { AIChat } from '../components/AIChat';
+import { SEO } from '../components/SEO';
 
 type Tab = 'overview' | 'projects' | 'tickets' | 'invoices' | 'audits' | 'chat' | 'feedback';
 
 export function PortalPage() {
+  return (
+    <>
+      <SEO title="Client Portal | BitSecureX Tech" description="Sign in to the BitSecureX Tech client portal to track projects, invoices, files and support tickets." noindex />
+      <PortalPageContent />
+    </>
+  );
+}
+
+function PortalPageContent() {
   const { session, user, loading, signIn, signUp, signOut } = useAuth();
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [email, setEmail] = useState('');

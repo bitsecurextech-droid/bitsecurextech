@@ -67,7 +67,16 @@ export function SEO(props: SEOProps) {
       document.head.appendChild(link);
     }
     link.href = canonical;
-  }, [mergedProps.title, mergedProps.description, canonical]);
+
+    // Robots: keep private pages (portal, 404) out of Google
+    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.name = 'robots';
+      document.head.appendChild(robots);
+    }
+    robots.content = props.noindex ? 'noindex, follow' : 'index, follow';
+  }, [mergedProps.title, mergedProps.description, canonical, props.noindex]);
 
   return null;
 }
