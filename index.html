@@ -130,6 +130,11 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Google Consent Mode v2: UK, EEA & Switzerland start denied until the visitor accepts
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500,
+        region: ['GB','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','CH'] });
+      gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      try { var c = localStorage.getItem('bsx-consent'); if (c) gtag('consent', 'update', { ad_storage: c, ad_user_data: c, ad_personalization: c, analytics_storage: c }); } catch (e) {}
       dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
       gtag('js', new Date());
       gtag('config', 'G-P78MJ5E7X3');
@@ -159,7 +164,7 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"><section id="hero-shell" class="relative overflow-hidden bg-navy-950 pt-32 pb-12 lg:pt-40 lg:pb-16"><div class="container-x px-5 sm:px-8 lg:px-12"><div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]"><div><span class="eyebrow"><span class="h-1.5 w-1.5 rounded-full bg-electric-500"></span>Global Technology Partner</span><h1 class="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">WE BUILD <span class="gradient-text">POWERFUL</span> DIGITAL SOLUTIONS.</h1><p class="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">From business websites and custom applications to cybersecurity, AI automation, and trading bots, BitSecureX Tech helps businesses grow, scale, and stay secure.</p><div class="mt-8 flex flex-wrap gap-3"><span class="btn-primary">Get A Free Quote</span></div><div class="mt-8 h-[76px]"></div></div><div class="hidden lg:block"><div class="h-[500px]"></div></div></div><div class="mt-12 h-[106px]"></div></div></section></div>
-    <script>if (location.pathname !== '/') { var h = document.getElementById('hero-shell'); if (h) h.remove(); }</script>
+    <script>if (location.pathname !== '/' || location.hostname.indexOf('deals.') === 0) { var h = document.getElementById('hero-shell'); if (h) h.remove(); }</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

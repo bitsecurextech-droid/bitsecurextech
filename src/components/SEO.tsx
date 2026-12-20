@@ -3,7 +3,9 @@
 import { useEffect } from 'react';
 import { SEOProps, defaultSEO, generateMetaTags } from '../utils/seo';
 
-const SITE = 'https://bitsecurextech.com';
+const SITE = typeof window !== 'undefined' && window.location.hostname.startsWith('deals.')
+  ? 'https://deals.bitsecurextech.com'
+  : 'https://bitsecurextech.com';
 
 function absolute(url: string) {
   return url.startsWith('http') ? url : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`;

@@ -47,6 +47,8 @@ const BugBountyPage = lazy(() => import('./pages/BugBountyPage').then((m) => ({ 
 const CalculatorPage = lazy(() => import('./pages/CalculatorPage').then((m) => ({ default: m.CalculatorPage })));
 import { MaintenancePage } from './pages/MaintenancePage';
 const PrivacyPolicyPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage })));
+const CookieConsent = lazy(() => import('./components/CookieConsent').then((m) => ({ default: m.CookieConsent })));
+const ChristmasPromoPage = lazy(() => import('./pages/ChristmasPromoPage').then((m) => ({ default: m.ChristmasPromoPage })));
 const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.TermsPage })));
 const GHLPage = lazy(() => import('./pages/GHLPage').then((m) => ({ default: m.GHLPage })));
 
@@ -151,6 +153,19 @@ function App() {
     );
   }
 
+  // Christmas promo: standalone landing page on deals.bitsecurextech.com (and /christmas on the main site)
+  const isDealsHost = typeof window !== 'undefined' && window.location.hostname.startsWith('deals.');
+  if (path === '/christmas' || (isDealsHost && path !== '/privacy-policy' && path !== '/terms')) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div className="min-h-screen bg-navy-950" />}>
+          <ChristmasPromoPage />
+          <CookieConsent />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   let PageComponent = NotFoundPage;
 
   if (path === '/') PageComponent = HomePage;
@@ -213,6 +228,7 @@ function App() {
 
         <Suspense fallback={null}>
           <AIChat />
+          <CookieConsent />
         </Suspense>
       </div>
     </ErrorBoundary>
