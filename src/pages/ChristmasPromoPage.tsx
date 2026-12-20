@@ -35,12 +35,12 @@ const PAGE_CSS = `
 .xp .foil { background: linear-gradient(100deg, var(--gold-lo) 0%, var(--gold) 22%, var(--gold-hi) 38%, var(--gold) 52%, #c99a4a 70%, var(--gold-hi) 86%, var(--gold) 100%);
   background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: xp-sheen 7s ease-in-out infinite; }
 @keyframes xp-sheen { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-.xp .btn-gold { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.6rem; border-radius:999px; padding:1.05rem 2rem; font-weight:650; color:#2a1a04;
+.xp .btn-gold { position:relative; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:.6rem; border-radius:999px; padding:1.05rem 2rem; font-weight:650; color:#2a1a04;
   background: linear-gradient(180deg, #fff1c9 0%, #f0cf86 38%, #d8a64f 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 6px rgba(120,70,10,.35), 0 10px 30px -8px rgba(232,199,132,.55), 0 0 0 1px rgba(255,230,170,.5);
   transition: transform .2s ease, box-shadow .2s ease; }
 .xp .btn-gold:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 6px rgba(120,70,10,.35), 0 16px 40px -8px rgba(232,199,132,.7), 0 0 0 1px rgba(255,230,170,.7); }
-.xp .btn-glass { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; border-radius:999px; padding:1rem 1.7rem; font-weight:600; color:var(--ivory);
+.xp .btn-glass { white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:.55rem; border-radius:999px; padding:1rem 1.7rem; font-weight:600; color:var(--ivory);
   background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 1px rgba(255,255,255,.14); backdrop-filter: blur(10px); transition: background .2s; }
 .xp .btn-glass:hover { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.07)); }
 .xp .glass { background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02) 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.8); backdrop-filter: blur(14px); }
@@ -180,14 +180,14 @@ export function ChristmasPromoPage() {
             <p className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-[var(--gold-hi)] hairline">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--gold)]" /> New Year offer, ends 10 January
             </p>
-            <h1 className="serif mt-6 text-[44px] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[76px]">
+            <h1 className="serif mt-6 text-[44px] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[60px] xl:text-[76px]">
               Don't start <span className="foil">2027</span> without a website that sells for you.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--mist)]">
               Your customers are searching right now. Get a premium business website or Shopify store at <strong className="font-semibold text-[var(--ivory)]">{DISCOUNT} off</strong>, plus a free security check of the site you have today.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href="#claim" onClick={() => trackEvent('cta_click', { link_text: 'Hero: Claim offer' })} className="btn-gold text-[17px]">Claim {DISCOUNT} off my website <ArrowRight className="h-5 w-5" /></a>
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-glass"><MessageCircle className="h-5 w-5" /> Ask on WhatsApp</a>
             </div>
