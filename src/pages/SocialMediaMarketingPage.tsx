@@ -143,7 +143,7 @@ export function SocialMediaMarketingPage() {
         title="Social Media Marketing Agency | SMM Services | BitSecureX Tech"
         description="BitSecureX Tech offers expert social media marketing services including management, content creation, influencer partnerships, and paid social ads. Grow your brand on Facebook, Instagram, TikTok, LinkedIn, and more."
         keywords="social media marketing, SMM, influencer marketing, social media management, content strategy, paid social, Facebook ads, Instagram growth"
-        url="https://bitsecurex.tech/social-media-marketing"
+        url="https://bitsecurextech.com/social-media-marketing"
         type="website"
       />
 

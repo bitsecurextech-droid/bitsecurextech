@@ -166,7 +166,7 @@ export function CloudSolutionsPage() {
         title="Cloud Solutions Agency | Cloud Infrastructure Services | BitSecureX Tech"
         description="BitSecureX Tech offers expert cloud solutions including cloud migration, infrastructure setup, cloud security, DevOps, and CDN optimization. Scale your business with secure, reliable cloud infrastructure."
         keywords="cloud solutions, cloud migration, cloud infrastructure, cloud security, DevOps, CDN, cloud computing, AWS, Azure, Google Cloud"
-        url="https://bitsecurex.tech/cloud-solutions"
+        url="https://bitsecurextech.com/cloud-solutions"
         type="website"
       />
 

@@ -172,7 +172,7 @@ export function WebDevelopmentPage() {
         title="Web Development Agency | Custom Websites & Web Applications | BitSecureX Tech"
         description="BitSecureX Tech offers expert web development services including custom websites, web applications, landing pages, and e-commerce solutions. Fast, secure, and SEO-optimized websites that drive results."
         keywords="web development, custom websites, web applications, landing pages, e-commerce, website design, website redesign, SEO optimization"
-        url="https://bitsecurex.tech/web-development"
+        url="https://bitsecurextech.com/web-development"
         type="website"
       />
 

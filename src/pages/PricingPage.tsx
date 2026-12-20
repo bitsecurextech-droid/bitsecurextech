@@ -130,7 +130,7 @@ export function PricingPage() {
         title="Pricing | Transparent Web Development & Cybersecurity Pricing | BitSecureX Tech"
         description="Transparent pricing for web development, cybersecurity, AI automation, and digital marketing services. Get a custom quote for your business."
         keywords="pricing, web development cost, cybersecurity pricing, digital marketing packages, transparent pricing, custom quote, SaaS pricing"
-        url="https://bitsecurex.tech/pricing"
+        url="https://bitsecurextech.com/pricing"
         type="website"
       />
 

@@ -177,7 +177,7 @@ export function SoftwareSolutionsPage() {
         title="Software Solutions Agency | Custom Software Development | BitSecureX Tech"
         description="BitSecureX Tech offers custom software development services including SaaS platforms, CRM, ERP, business dashboards, and API development. Build scalable, secure software solutions tailored to your business."
         keywords="software development, SaaS, CRM, ERP, business dashboards, API development, custom software, enterprise software"
-        url="https://bitsecurex.tech/software-solutions"
+        url="https://bitsecurextech.com/software-solutions"
         type="website"
       />
 

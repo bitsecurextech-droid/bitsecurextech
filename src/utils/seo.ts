@@ -16,8 +16,8 @@ export const defaultSEO: SEOProps = {
   title: 'BitSecureX Tech – We Build. We Automate. We Secure.',
   description: 'Web development, software engineering, AI automation, cloud solutions, and cybersecurity for global businesses.',
   keywords: 'web development, cybersecurity, AI automation, cloud solutions, software engineering, penetration testing, digital marketing',
-  image: '/icon.png',
-  url: 'https://bitsecurex.tech',
+  image: 'https://bitsecurextech.com/og-image.jpg',
+  url: 'https://bitsecurextech.com',
   type: 'website',
 };
 
@@ -30,6 +30,8 @@ export function generateMetaTags(props: SEOProps): string {
     'og:description': props.description,
     'og:type': props.type || 'website',
     'og:url': props.url || defaultSEO.url,
+    'og:image:width': '1200',
+    'og:image:height': '630',
     'og:image': props.image || defaultSEO.image,
     'og:site_name': 'BitSecureX Tech',
     'twitter:card': 'summary_large_image',
@@ -49,7 +51,7 @@ export function generateMetaTags(props: SEOProps): string {
   return Object.entries(tags)
     .filter(([_, value]) => value)
     .map(([key, value]) => {
-      if (key.startsWith('og:') || key.startsWith('twitter:') || key.startsWith('article:')) {
+      if (key.startsWith('og:') || key.startsWith('article:')) {
         return `<meta property="${key}" content="${value}" />`;
       }
       return `<meta name="${key}" content="${value}" />`;

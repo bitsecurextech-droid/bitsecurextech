@@ -244,7 +244,7 @@ export function ContactPage() {
         title="Contact BitSecureX Tech – Get a Free Consultation"
         description="Contact BitSecureX Tech for a free consultation. We offer web development, cybersecurity, AI automation, and digital marketing services for businesses worldwide. Get a free quote today."
         keywords="contact, free consultation, web development quote, cybersecurity consultation, digital marketing quote, reach out, get in touch, book a consultation"
-        url="https://bitsecurex.tech/contact"
+        url="https://bitsecurextech.com/contact"
         type="website"
       />
 

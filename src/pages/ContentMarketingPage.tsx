@@ -162,7 +162,7 @@ export function ContentMarketingPage() {
         title="Content Marketing Agency | BitSecureX Tech"
         description="BitSecureX Tech provides expert content marketing services to grow your brand authority, attract organic traffic, and convert leads. Get a free content audit today."
         keywords="content marketing, content strategy, blog writing, content creation, SEO content, brand storytelling, content distribution"
-        url="https://bitsecurex.tech/content-marketing"
+        url="https://bitsecurextech.com/content-marketing"
         type="website"
       />
 

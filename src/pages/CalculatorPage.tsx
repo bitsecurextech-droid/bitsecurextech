@@ -155,7 +155,7 @@ export function CalculatorPage() {
         title="Website Cost Calculator | Free Project Estimate | BitSecureX Tech"
         description="Use our free website cost calculator to get an instant estimate for your project. Select your project type, features, and complexity. All prices are negotiable."
         keywords="website cost calculator, project cost estimator, web development pricing, budget calculator, project estimate, free estimate"
-        url="https://bitsecurex.tech/calculator"
+        url="https://bitsecurextech.com/calculator"
         type="website"
       />
 

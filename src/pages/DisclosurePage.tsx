@@ -22,7 +22,7 @@ const policy = [
   },
   {
     icon: FileText, title: 'Reporting Guidelines',
-    body: 'Reports must include a clear description of the vulnerability, the affected asset, step-by-step reproduction instructions, and the potential impact. Include screenshots, proof-of-concept code, and any mitigations you recommend. Submit reports through the form below or email security@bitsecurex.tech with PGP encryption.',
+    body: 'Reports must include a clear description of the vulnerability, the affected asset, step-by-step reproduction instructions, and the potential impact. Include screenshots, proof-of-concept code, and any mitigations you recommend. Submit reports through the form below or email daniel@bitsecurextech.com with PGP encryption.',
   },
   {
     icon: Gavel, title: 'Safe Harbor',
@@ -68,7 +68,7 @@ export function DisclosurePage() {
         title="Vulnerability Disclosure Policy | Responsible Disclosure | BitSecureX Tech"
         description="BitSecureX Tech's responsible disclosure policy for security researchers. Learn how to report vulnerabilities and our commitment to security."
         keywords="vulnerability disclosure, responsible disclosure, security policy, bug bounty, security research, ethical hacking, PGP encryption"
-        url="https://bitsecurex.tech/disclosure"
+        url="https://bitsecurextech.com/disclosure"
         type="website"
       />
 
@@ -143,7 +143,7 @@ export function DisclosurePage() {
                   </p>
                   <div className="mt-4 space-y-3 text-sm">
                     <p className="flex items-center gap-3 text-slate-300">
-                      <Mail className="h-4 w-4 text-cyber-400" /> security@bitsecurex.tech
+                      <Mail className="h-4 w-4 text-cyber-400" /> daniel@bitsecurextech.com
                     </p>
                     <p className="flex items-center gap-3 text-slate-300">
                       <Bug className="h-4 w-4 text-cyber-400" /> PGP key available on request
@@ -219,7 +219,7 @@ export function DisclosurePage() {
                 )}
                 {status === 'error' && (
                   <p className="mt-4 flex items-center gap-2 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-400">
-                    <AlertTriangle className="h-4 w-4" /> Something went wrong. Please email security@bitsecurex.tech directly.
+                    <AlertTriangle className="h-4 w-4" /> Something went wrong. Please email daniel@bitsecurextech.com directly.
                   </p>
                 )}
               </form>

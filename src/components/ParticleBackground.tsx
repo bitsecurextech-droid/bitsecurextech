@@ -9,6 +9,9 @@ export function ParticleBackground() {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    // Desktop only, and not for people who prefer reduced motion
+    if (window.innerWidth < 1024 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let started = false;
 
     let w = (canvas.width = window.innerWidth);
     let h = (canvas.height = window.innerHeight);
@@ -67,9 +70,16 @@ export function ParticleBackground() {
       }
       raf = requestAnimationFrame(draw);
     };
-    draw();
+    const onVisibility = () => {
+      if (!started) return;
+      cancelAnimationFrame(raf);
+      if (!document.hidden) draw();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    // Start after the page has loaded so it never slows the first view
+    const startTimer = window.setTimeout(() => { started = true; draw(); }, 3000);
 
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); window.removeEventListener('mousemove', onMouse); };
+    return () => { clearTimeout(startTimer); document.removeEventListener('visibilitychange', onVisibility); cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); window.removeEventListener('mousemove', onMouse); };
   }, []);
 
   return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 -z-10 opacity-60" />;

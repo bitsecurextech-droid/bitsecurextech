@@ -47,7 +47,7 @@ export function MarketplacePage() {
         title="Marketplace | BitSecureX Tech"
         description="Buy premium digital products, web templates, software tools, and security services from BitSecureX Tech."
         keywords="marketplace, digital products, web templates, software, security services"
-        url="https://bitsecurex.tech/marketplace"
+        url="https://bitsecurextech.com/marketplace"
         type="website"
       />
 

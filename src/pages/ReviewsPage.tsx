@@ -103,7 +103,7 @@ export function ReviewsPage() {
         title="Client Reviews | Verified Testimonials | BitSecureX Tech"
         description="Read verified client reviews for BitSecureX Tech. See what businesses say about our web development, cybersecurity, and digital marketing services."
         keywords="client reviews, testimonials, customer feedback, Google reviews, verified reviews, trust signals, social proof"
-        url="https://bitsecurex.tech/reviews"
+        url="https://bitsecurextech.com/reviews"
         type="website"
       />
 

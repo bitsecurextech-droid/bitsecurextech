@@ -44,8 +44,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+        sans: ['Inter', 'Inter Fallback', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'Inter Fallback', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       animation: {

@@ -3,8 +3,17 @@
 import { useEffect } from 'react';
 import { SEOProps, defaultSEO, generateMetaTags } from '../utils/seo';
 
+const SITE = 'https://bitsecurextech.com';
+
+function absolute(url: string) {
+  return url.startsWith('http') ? url : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`;
+}
+
 export function SEO(props: SEOProps) {
-  const mergedProps = { ...defaultSEO, ...props };
+  // Canonical address is always the real page on bitsecurextech.com
+  const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
+  const canonical = `${SITE}${path === '/' ? '/' : path}`;
+  const mergedProps = { ...defaultSEO, ...props, url: canonical, image: absolute(props.image || defaultSEO.image!) };
 
   useEffect(() => {
     // Update document title
@@ -22,6 +31,8 @@ export function SEO(props: SEOProps) {
       'meta[property="og:type"]',
       'meta[property="og:url"]',
       'meta[property="og:image"]',
+      'meta[property="og:image:width"]',
+      'meta[property="og:image:height"]',
       'meta[property="og:site_name"]',
       'meta[name="twitter:card"]',
       'meta[name="twitter:title"]',
@@ -47,7 +58,16 @@ export function SEO(props: SEOProps) {
     Array.from(headElements).forEach((el) => {
       container.appendChild(el);
     });
-  }, [mergedProps]);
+
+    // Canonical link
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = canonical;
+  }, [mergedProps.title, mergedProps.description, canonical]);
 
   return null;
 }

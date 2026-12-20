@@ -168,7 +168,7 @@ export function AIAutomationPage() {
         title="AI & Automation Agency | Business Automation Solutions | BitSecureX Tech"
         description="BitSecureX Tech offers AI automation services including AI chatbots, workflow automation, business process automation, and AI marketing solutions. Reduce costs and scale operations with intelligent automation."
         keywords="AI automation, chatbots, workflow automation, business automation, AI marketing, process automation, AI solutions, intelligent automation"
-        url="https://bitsecurex.tech/ai-automation"
+        url="https://bitsecurextech.com/ai-automation"
         type="website"
       />
 

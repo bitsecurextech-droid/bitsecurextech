@@ -28,7 +28,7 @@ export function BugBountyPage() {
         title="Bug Bounty Program | Patched Vulnerabilities | BitSecureX Tech"
         description="BitSecureX Tech's bug bounty program and patched vulnerabilities log. We practice transparent security and responsible disclosure."
         keywords="bug bounty, patched vulnerabilities, security disclosures, CVE, responsible disclosure, vulnerability reports, ethical hacking"
-        url="https://bitsecurex.tech/bug-bounty"
+        url="https://bitsecurextech.com/bug-bounty"
         type="website"
       />
 

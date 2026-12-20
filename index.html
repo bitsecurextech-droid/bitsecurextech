@@ -7,32 +7,25 @@
     <title>BitSecureX Tech – We Build. We Automate. We Secure.</title>
 
     <!-- ✅ PRELOAD HERO IMAGE -->
-    <link rel="preload" as="image" href="/bitsecurex_uiux.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/bitsecurex_uiux.webp" fetchpriority="high" media="(min-width: 1024px)" />
 
     <!-- ✅ PRECONNECT -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://jimvardgmzketmyrmtwr.supabase.co" crossorigin />
 
-    <!-- ✅ DEFER FONTS (Non-blocking) -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- ✅ CRITICAL CSS (Inlined) -->
     <style>
+      @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107.4%; ascent-override: 90.2%; descent-override: 22.48%; line-gap-override: 0%; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
         background-color: #0a0a1a;
         color: #ffffff;
         -webkit-font-smoothing: antialiased;
@@ -53,13 +46,14 @@
         border: none;
         cursor: pointer;
         transition: all 0.3s;
-        font-family: 'Inter', sans-serif;
+        font-family: 'Inter', 'Inter Fallback', sans-serif;
       }
       .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,230,118,0.3); }
     </style>
 
     <!-- ✅ PRIMARY META TAGS -->
     <meta name="theme-color" content="#0a0a1a" />
+    <link rel="canonical" href="https://bitsecurextech.com/" />
     <meta name="description" content="Web development, cybersecurity, AI automation, and cloud solutions for businesses worldwide." />
     <meta name="robots" content="index, follow" />
 
@@ -84,6 +78,43 @@
     <meta name="twitter:image" content="https://bitsecurextech.com/og-image.jpg" />
     <meta name="twitter:image:alt" content="BitSecureX Tech – Cyber Globe" />
 
+
+    <!-- ✅ STRUCTURED DATA (Google rich results) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://bitsecurextech.com/#organization",
+          "name": "BitSecureX Tech",
+          "url": "https://bitsecurextech.com/",
+          "logo": "https://bitsecurextech.com/android-chrome-512x512.png",
+          "image": "https://bitsecurextech.com/og-image.jpg",
+          "description": "Web development, Shopify stores, digital marketing, AI automation and cybersecurity for businesses worldwide.",
+          "email": "daniel@bitsecurextech.com",
+          "contactPoint": [
+            { "@type": "ContactPoint", "telephone": "+44-7453-402487", "contactType": "customer service", "areaServed": ["GB", "US", "CA", "AU"], "availableLanguage": "English" },
+            { "@type": "ContactPoint", "telephone": "+234-901-140-7095", "contactType": "customer service", "areaServed": "NG", "availableLanguage": "English" }
+          ],
+          "sameAs": [
+            "https://www.facebook.com/bitsecurextech",
+            "https://www.instagram.com/bitsecurextech",
+            "https://www.tiktok.com/@bitsecurex.tech",
+            "https://x.com/BitSecureXTech"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://bitsecurextech.com/#website",
+          "url": "https://bitsecurextech.com/",
+          "name": "BitSecureX Tech",
+          "publisher": { "@id": "https://bitsecurextech.com/#organization" }
+        }
+      ]
+    }
+    </script>
+
     <!-- ✅ SECURITY HEADERS -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 
@@ -93,28 +124,33 @@
     <!-- ✅ BING VERIFICATION -->
     <meta name="msvalidate.01" content="37EE9FDCB619E63B64B1190C1A42BF97" />
 
-    <!-- ✅ GOOGLE TAG MANAGER (GTM-5FJ8J67L) — ads tracking, runs alongside the GA4 tags below -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-5FJ8J67L');</script>
-    <!-- End Google Tag Manager -->
-
-    <!-- ✅ GOOGLE TAGS (GA4: G-P78MJ5E7X3, G-MCBC6JTQYM) - deferred until after page load -->
+    <!-- ✅ GOOGLE TAGS: Tag Manager GTM-5FJ8J67L (ads) + GA4 G-P78MJ5E7X3 & G-MCBC6JTQYM.
+         Events are queued in dataLayer straight away; the Google scripts themselves load on the
+         visitor's first interaction (scroll, tap, key) or 6s after page load, so they don't slow the first paint. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
       gtag('js', new Date());
       gtag('config', 'G-P78MJ5E7X3');
       gtag('config', 'G-MCBC6JTQYM');
 
-      window.addEventListener('load', function() {
-        var s = document.createElement('script');
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-P78MJ5E7X3';
-        s.async = true;
-        document.head.appendChild(s);
-      });
+      (function () {
+        var loaded = false;
+        function add(src) {
+          var s = document.createElement('script');
+          s.async = true; s.src = src;
+          document.head.appendChild(s);
+        }
+        function loadTags() {
+          if (loaded) return; loaded = true;
+          add('https://www.googletagmanager.com/gtm.js?id=GTM-5FJ8J67L');
+          add('https://www.googletagmanager.com/gtag/js?id=G-P78MJ5E7X3');
+          ['scroll','pointerdown','keydown','touchstart'].forEach(function (e) { removeEventListener(e, loadTags); });
+        }
+        ['scroll','pointerdown','keydown','touchstart'].forEach(function (e) { addEventListener(e, loadTags, { once: true, passive: true }); });
+        addEventListener('load', function () { setTimeout(loadTags, 6000); });
+      })();
     </script>
   </head>
   <body>
@@ -122,7 +158,8 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FJ8J67L"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="root"></div>
+    <div id="root"><section id="hero-shell" class="relative overflow-hidden bg-navy-950 pt-32 pb-12 lg:pt-40 lg:pb-16"><div class="container-x px-5 sm:px-8 lg:px-12"><div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]"><div><span class="eyebrow"><span class="h-1.5 w-1.5 rounded-full bg-electric-500"></span>Global Technology Partner</span><h1 class="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">WE BUILD <span class="gradient-text">POWERFUL</span> DIGITAL SOLUTIONS.</h1><p class="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">From business websites and custom applications to cybersecurity, AI automation, and trading bots, BitSecureX Tech helps businesses grow, scale, and stay secure.</p></div></div></div></section></div>
+    <script>if (location.pathname !== '/') { var h = document.getElementById('hero-shell'); if (h) h.remove(); }</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

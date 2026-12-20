@@ -49,7 +49,7 @@ export function ToolsPage() {
         title="Free Tools | Cost Calculator & Security Assessment | BitSecureX Tech"
         description="Use our free tools including cost calculator, SEO audit, security risk assessment, and website speed test. Get instant estimates and assessments."
         keywords="free tools, cost calculator, SEO audit, security assessment, website speed test, free SEO audit, risk assessment"
-        url="https://bitsecurex.tech/tools"
+        url="https://bitsecurextech.com/tools"
         type="website"
       />
 
@@ -445,7 +445,7 @@ function SecurityAssessmentForm() {
           )}
           {status === 'error' && (
             <p className="sm:col-span-2 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-400">
-              Something went wrong. Please email hello@bitsecurex.tech directly.
+              Something went wrong. Please email daniel@bitsecurextech.com directly.
             </p>
           )}
         </form>

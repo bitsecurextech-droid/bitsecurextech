@@ -122,7 +122,6 @@ export default function Navbar() {
             <button 
               onClick={() => nav('/')} 
               className="flex items-center gap-2.5 group shrink-0"
-              aria-label="Go to homepage"
             >
               <span className="grid h-9 w-9 place-items-center rounded-lg bg-black ring-1 ring-cyber-500/30 transition-transform group-hover:scale-105">
                 <img src="/icon.webp" alt="BSX" className="h-7 w-7 rounded-md object-cover" />
@@ -217,9 +216,9 @@ export default function Navbar() {
               <button 
                 onClick={() => nav('/contact')} 
                 className="hidden lg:inline-flex btn-primary whitespace-nowrap text-sm"
-                aria-label="Get a quote"
+                aria-label="Get a Quote"
               >
-                Get a Quote →
+                Get a Quote <span aria-hidden="true">→</span>
               </button>
               <button 
                 className={`grid h-9 w-9 place-items-center rounded-lg border transition-colors 2xl:hidden ${isLight ? 'border-slate-200 text-slate-700' : 'border-white/10 text-white'}`} 

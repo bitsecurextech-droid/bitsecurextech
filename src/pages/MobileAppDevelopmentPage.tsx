@@ -172,7 +172,7 @@ export function MobileAppDevelopmentPage() {
         title="Mobile App Development Agency | iOS & Android App Development | BitSecureX Tech"
         description="BitSecureX Tech offers expert mobile app development services including iOS, Android, and cross-platform apps. Build high-performance, secure mobile applications that drive user engagement and business growth."
         keywords="mobile app development, iOS development, Android development, cross-platform apps, React Native, Flutter, mobile UX, app store optimization"
-        url="https://bitsecurex.tech/mobile-app-development"
+        url="https://bitsecurextech.com/mobile-app-development"
         type="website"
       />
 

@@ -170,7 +170,7 @@ export function PenetrationTestingPage() {
         title="Penetration Testing Services | Security Testing Agency | BitSecureX Tech"
         description="BitSecureX Tech offers professional penetration testing services including web, API, network, and mobile app security testing. Identify and fix vulnerabilities before attackers exploit them."
         keywords="penetration testing, ethical hacking, security testing, vulnerability assessment, web app security, API security, network security, CEH certified"
-        url="https://bitsecurex.tech/penetration-testing"
+        url="https://bitsecurextech.com/penetration-testing"
         type="website"
       />
 

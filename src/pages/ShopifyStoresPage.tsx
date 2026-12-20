@@ -52,7 +52,7 @@ export function ShopifyStoresPage() {
         title="Shopify Store Design & Development | BitSecureX Tech"
         description="We build, design, and optimize high-converting Shopify stores with security, payment integration, and SEO."
         keywords="shopify store, shopify design, shopify development, shopify seo, shopify payments"
-        url="https://bitsecurex.tech/shopify-stores"
+        url="https://bitsecurextech.com/shopify-stores"
         type="website"
       />
 

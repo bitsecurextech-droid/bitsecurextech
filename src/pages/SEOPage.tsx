@@ -177,7 +177,7 @@ export function SEOPage() {
         title="SEO & Organic Traffic Agency | BitSecureX Tech"
         description="BitSecureX Tech offers expert SEO services to help your website rank higher on Google, drive targeted organic traffic, and grow your business. Free SEO audit available."
         keywords="SEO, organic traffic, Google ranking, search engine optimization, backlink building, keyword research, local SEO, technical SEO"
-        url="https://bitsecurex.tech/seo"
+        url="https://bitsecurextech.com/seo"
         type="website"
       />
 

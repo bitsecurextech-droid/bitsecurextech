@@ -183,7 +183,7 @@ export function AboutPage() {
         title="About BitSecureX Tech – Our Mission & Team"
         description="BitSecureX Tech is a global digital growth agency specializing in web development, cybersecurity, AI automation, and digital marketing. Meet our team of certified experts."
         keywords="about BitSecureX, tech agency, cybersecurity experts, digital growth agency, our team, mission, vision"
-        url="https://bitsecurex.tech/about"
+        url="https://bitsecurextech.com/about"
         type="website"
       />
       <div className="pt-28">

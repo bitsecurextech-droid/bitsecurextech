@@ -62,7 +62,7 @@ export function AIChat() {
       <button
         onClick={() => setOpen((v) => !v)}
         className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-cyber-500 to-electric-500 shadow-lg shadow-cyber-500/40 transition-transform hover:scale-110 active:scale-95"
-        aria-label="Open AI assistant"
+        aria-label="Hire me: open AI assistant"
       >
         {open ? <X className="h-6 w-6 text-white" /> : <Bot className="h-6 w-6 text-white" />}
         {!open && <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 animate-ping rounded-full bg-electric-500" />}

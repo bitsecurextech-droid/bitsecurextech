@@ -29,7 +29,7 @@ export function CybersecurityPage() {
         title="Cybersecurity Agency | Penetration Testing & Security Audits | BitSecureX Tech"
         description="BitSecureX Tech offers comprehensive cybersecurity services including security audits, vulnerability assessments, penetration testing, and compliance. Protect your business from modern cyber threats."
         keywords="cybersecurity, security audits, vulnerability assessment, compliance, SOC2, HIPAA, PCI-DSS, security consulting, penetration testing"
-        url="https://bitsecurex.tech/cybersecurity"
+        url="https://bitsecurextech.com/cybersecurity"
         type="website"
       />
 

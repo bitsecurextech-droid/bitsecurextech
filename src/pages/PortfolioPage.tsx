@@ -185,7 +185,7 @@ export function PortfolioPage() {
         title="Portfolio | Web Development & Cybersecurity Projects | BitSecureX Tech"
         description="Browse our portfolio of premium web development, cybersecurity, SaaS, and fintech projects. See how we build and secure digital solutions for businesses worldwide."
         keywords="portfolio, web development projects, cybersecurity projects, fintech solutions, case studies, SaaS projects"
-        url="https://bitsecurex.tech/portfolio"
+        url="https://bitsecurextech.com/portfolio"
         type="website"
       />
 

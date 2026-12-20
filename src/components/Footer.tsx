@@ -155,7 +155,7 @@ export default function Footer() {
 
   return (
     // ✅ ADDED min-h-[400px] to prevent CLS
-    <footer className="relative mt-20 overflow-hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-sm dark:border-white/10 dark:bg-navy-950/95 min-h-[400px]">
+    <footer className="dark relative mt-20 overflow-hidden border-t border-white/10 bg-navy-950 min-h-[400px]">
       <div className="h-px w-full bg-gradient-to-r from-transparent via-cyber-500/60 to-transparent" />
 
       <div className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-cyber-500/10 blur-[100px] dark:bg-cyber-500/5" />
@@ -246,7 +246,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <button
                         onClick={() => nav(link.path)}
-                        className="group flex items-center gap-1 text-sm text-slate-500 transition-colors hover:text-cyber-600 dark:text-slate-400 dark:hover:text-cyber-400"
+                        className="group flex items-center gap-1 text-sm text-slate-600 transition-colors hover:text-cyber-600 dark:text-slate-400 dark:hover:text-cyber-400"
                       >
                         {link.label}
                         <ArrowUpRight className="h-3 w-3 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -266,9 +266,13 @@ export default function Footer() {
               © {new Date().getFullYear()} BitSecureX Tech. All rights reserved.
             </p>
             <span className="hidden h-4 w-px bg-slate-300 dark:bg-slate-700 sm:block" />
-            <p className="text-xs text-slate-400 dark:text-slate-500">
-              Built with ❤️ for security & innovation
-            </p>
+            <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); nav('/privacy-policy'); }} className="text-xs text-slate-500 hover:text-cyber-600 dark:text-slate-400 dark:hover:text-cyber-400">
+              Privacy Policy
+            </a>
+            <span className="hidden h-4 w-px bg-slate-300 dark:bg-slate-700 sm:block" />
+            <a href="/terms" onClick={(e) => { e.preventDefault(); nav('/terms'); }} className="text-xs text-slate-500 hover:text-cyber-600 dark:text-slate-400 dark:hover:text-cyber-400">
+              Terms of Service
+            </a>
           </div>
 
           {/* SOCIAL ICONS */}
@@ -334,6 +338,18 @@ export default function Footer() {
               className="flex items-center gap-1.5 transition-colors hover:text-cyber-600 dark:hover:text-cyber-400"
             >
               <Phone className="h-3.5 w-3.5" /> +234 901 140 7095
+            </a>
+            <a
+              href="tel:+447453402487"
+              className="flex items-center gap-1.5 transition-colors hover:text-cyber-600 dark:hover:text-cyber-400"
+            >
+              <Phone className="h-3.5 w-3.5" /> +44 7453 402487
+            </a>
+            <a
+              href="mailto:daniel@bitsecurextech.com"
+              className="flex items-center gap-1.5 transition-colors hover:text-cyber-600 dark:hover:text-cyber-400"
+            >
+              <Mail className="h-3.5 w-3.5" /> daniel@bitsecurextech.com
             </a>
           </div>
         </div>

@@ -115,7 +115,7 @@ const divisions = [
 ];
 
 const stats = [
-  { value: '655+', label: 'Projects Completed', icon: Code2 },
+  { value: '580+', label: 'Projects Completed', icon: Code2 },
   { value: '200+', label: 'SEO Campaigns', icon: Search },
   { value: '100+', label: 'Security Audits', icon: ShieldCheck },
   { value: '98%', label: 'Client Retention', icon: TrendingUp },
@@ -159,7 +159,7 @@ export function DigitalEcosystemPage() {
         title="Digital Ecosystem | The Secure Growth Engine | BitSecureX Tech"
         description="BitSecureX is a complete digital growth and technology ecosystem. Build, secure, market, automate, and scale your business with our 9 divisions."
         keywords="digital ecosystem, digital growth, technology ecosystem, cybersecurity, AI automation, digital marketing, web development"
-        url="https://bitsecurex.tech/ecosystem"
+        url="https://bitsecurextech.com/ecosystem"
         type="website"
       />
 

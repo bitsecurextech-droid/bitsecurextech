@@ -38,7 +38,7 @@ const commands: Record<string, string[]> = {
 export function Hero() {
   const nav = useNavigate();
   return (
-    <section className="relative overflow-hidden pt-32 pb-12 lg:pt-40 lg:pb-16">
+    <section className="relative overflow-hidden bg-navy-950 pt-32 pb-12 lg:pt-40 lg:pb-16">
       <div className="container-x px-5 sm:px-8 lg:px-12">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Left: Text — NO animation, renders instantly for LCP */}
@@ -85,7 +85,7 @@ function StatCounter({ value, suffix, label, delay }: { value: number; suffix: s
   const count = useCountUp(value, 2000, shown);
   return (
     <div ref={ref} className="glass card-hover rounded-2xl p-5 text-center" style={{ transitionDelay: `${delay}ms` }}>
-      <p className="font-display text-3xl font-bold gradient-text sm:text-4xl">{count}{suffix}</p>
+      <p className="font-display text-3xl font-bold tabular-nums gradient-text sm:text-4xl"><span className="inline-block text-center" style={{ minWidth: `${String(value).length + suffix.length}ch` }}>{count}{suffix}</span></p>
       <p className="mt-1 text-xs text-slate-400 sm:text-sm">{label}</p>
     </div>
   );
@@ -113,7 +113,7 @@ function HeroVisual() {
                 <span className="grid h-5 w-5 place-items-center rounded bg-black">
                   <img src="/icon.webp" alt="" className="h-3.5 w-3.5 rounded-sm object-cover" loading="eager" fetchpriority="high" width="14" height="14" />
                 </span>
-                <span className="font-display text-[11px] font-bold text-white">bitsecurex.tech</span>
+                <span className="font-display text-[11px] font-bold text-white">bitsecurextech.com</span>
               </div>
               <div className="ml-auto flex gap-2.5 text-[9px] text-slate-400">
                 <span className="text-cyber-400">Home</span><span>Services</span><span>About</span><span>Pricing</span><span>Contact</span>
@@ -155,7 +155,7 @@ function HeroVisual() {
                 <span className="grid h-3 w-3 place-items-center rounded bg-black">
                   <img src="/icon.webp" alt="" className="h-2 w-2 rounded-sm object-cover" loading="lazy" width="8" height="8" />
                 </span>
-                <span className="text-[5px] font-bold text-white">bitsecurex.tech</span>
+                <span className="text-[5px] font-bold text-white">bitsecurextech.com</span>
               </div>
               <div className="relative h-44">
                 <img

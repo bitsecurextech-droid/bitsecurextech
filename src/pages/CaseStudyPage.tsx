@@ -30,7 +30,7 @@ export function CaseStudyPage() {
 
   return (
     <div className="pt-28">
-      <SEO title="Case Studies | BitSecureX Tech" description="See how we solve complex digital challenges." url="https://bitsecurex.tech/case-studies" type="website" />
+      <SEO title="Case Studies | BitSecureX Tech" description="See how we solve complex digital challenges." url="https://bitsecurextech.com/case-studies" type="website" />
       
       <section className="section-pad pb-8"><div className="container-x text-center"><h1 className="font-display text-4xl font-bold text-white sm:text-5xl">Our <span className="gradient-text">Case Studies</span></h1><p className="mt-4 text-slate-400 max-w-2xl mx-auto">Real-world solutions for real-world problems.</p></div></section>
 

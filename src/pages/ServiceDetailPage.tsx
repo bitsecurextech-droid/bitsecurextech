@@ -49,7 +49,7 @@ export function ServiceDetailPage() {
         title={`${page.title} Agency | BitSecureX Tech`}
         description={page.description || `${page.title} services from BitSecureX Tech. Expert solutions tailored to your business needs.`}
         keywords={`${page.title.toLowerCase()}, ${page.category.toLowerCase()}, digital solutions, BitSecureX Tech`}
-        url={`https://bitsecurex.tech/services/${page.slug}`}
+        url={`https://bitsecurextech.com/services/${page.slug}`}
         type="website"
       />
 

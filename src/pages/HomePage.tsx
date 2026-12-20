@@ -107,6 +107,8 @@ const certificationItems = [
   },
 ];
 
+const trustedClients = ['Yemwave', 'Ghost Shell', 'Growzaar Creator', 'Orbit Finance', 'Building Blocks Academy', 'Shopify Partner'];
+
 const trustStats = [
   { value: '10+', label: 'Professional Certifications', icon: Award },
   { value: '5+', label: 'Technology Platforms', icon: Code2 },
@@ -227,7 +229,7 @@ export function HomePage() {
   // ANIMATED COUNTERS
   // ============================================================
   useEffect(() => {
-    const target = { projects: 655, seo: 200, audits: 100, clients: 98 };
+    const target = { projects: 580, seo: 200, audits: 100, clients: 98 };
     const duration = 2000;
     const steps = 60;
     const increment = {
@@ -262,7 +264,7 @@ export function HomePage() {
         title="BitSecureX Tech – We Build. We Automate. We Secure."
         description="Web development, cybersecurity, AI automation, and cloud solutions for businesses worldwide. Free consultation available."
         keywords="web development, cybersecurity, AI automation, cloud solutions, software development, penetration testing, digital growth agency"
-        url="https://bitsecurex.tech/"
+        url="https://bitsecurextech.com/"
         type="website"
       />
 
@@ -276,7 +278,7 @@ export function HomePage() {
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <Reveal>
               <div className="text-center min-h-[80px]">
-                <p className="font-display text-4xl font-bold gradient-text sm:text-5xl">
+                <p className="font-display text-4xl font-bold tabular-nums gradient-text sm:text-5xl">
                   {counters.projects}+
                 </p>
                 <p className="mt-1 text-sm text-slate-400">Projects Delivered</p>
@@ -284,7 +286,7 @@ export function HomePage() {
             </Reveal>
             <Reveal delay={100}>
               <div className="text-center min-h-[80px]">
-                <p className="font-display text-4xl font-bold gradient-text sm:text-5xl">
+                <p className="font-display text-4xl font-bold tabular-nums gradient-text sm:text-5xl">
                   {counters.seo}+
                 </p>
                 <p className="mt-1 text-sm text-slate-400">SEO Campaigns</p>
@@ -292,7 +294,7 @@ export function HomePage() {
             </Reveal>
             <Reveal delay={200}>
               <div className="text-center min-h-[80px]">
-                <p className="font-display text-4xl font-bold gradient-text sm:text-5xl">
+                <p className="font-display text-4xl font-bold tabular-nums gradient-text sm:text-5xl">
                   {counters.audits}+
                 </p>
                 <p className="mt-1 text-sm text-slate-400">Security Audits</p>
@@ -300,7 +302,7 @@ export function HomePage() {
             </Reveal>
             <Reveal delay={300}>
               <div className="text-center min-h-[80px]">
-                <p className="font-display text-4xl font-bold gradient-text sm:text-5xl">
+                <p className="font-display text-4xl font-bold tabular-nums gradient-text sm:text-5xl">
                   {counters.clients}%
                 </p>
                 <p className="mt-1 text-sm text-slate-400">Client Retention</p>
@@ -432,24 +434,23 @@ export function HomePage() {
           <p className="text-center text-sm uppercase tracking-wider text-slate-500">
             Trusted by businesses worldwide
           </p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-8 opacity-60">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
             {clientLogos.length > 0 ? (
               clientLogos.map((logo) => (
                 <img
                   key={logo.id}
                   src={logo.logo_url}
                   alt={logo.name}
-                  className="max-h-10 w-auto object-contain"
+                  className="max-h-10 w-auto object-contain opacity-70"
                   loading="lazy"
                 />
               ))
             ) : (
-              <>
-                <span className="text-sm font-medium text-slate-500">Client 1</span>
-                <span className="text-sm font-medium text-slate-500">Client 2</span>
-                <span className="text-sm font-medium text-slate-500">Client 3</span>
-                <span className="text-sm font-medium text-slate-500">Client 4</span>
-              </>
+              trustedClients.map((name) => (
+                <span key={name} className="whitespace-nowrap font-display text-base font-semibold tracking-tight text-slate-600 sm:text-lg">
+                  {name}
+                </span>
+              ))
             )}
           </div>
         </div>

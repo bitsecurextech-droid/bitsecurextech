@@ -57,7 +57,7 @@ export function CareersPage() {
         title="Careers | Join the BitSecureX Tech Team"
         description="Join the BitSecureX Tech team. We're hiring talented developers, cybersecurity experts, digital marketers, and creative designers. Remote positions available worldwide."
         keywords="careers, jobs, tech jobs, cybersecurity jobs, web developer jobs, remote jobs, hiring, join our team, full-stack developer, penetration tester"
-        url="https://bitsecurex.tech/careers"
+        url="https://bitsecurextech.com/careers"
         type="website"
       />
 

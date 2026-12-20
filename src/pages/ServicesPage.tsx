@@ -56,7 +56,7 @@ export function ServicesPage() {
         title="Our Services | BitSecureX Tech"
         description="Explore our full range of digital services including web development, cybersecurity, AI automation, cloud solutions, digital marketing, and ecommerce development."
         keywords="web services, cybersecurity services, AI automation, cloud solutions, digital marketing, ecommerce development, tech services"
-        url="https://bitsecurex.tech/services"
+        url="https://bitsecurextech.com/services"
         type="website"
       />
 

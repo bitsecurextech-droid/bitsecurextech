@@ -74,10 +74,10 @@ export function MaintenancePage({ message }: MaintenancePageProps) {
         <p className="mt-4 text-sm text-slate-500">
           For urgent matters, contact us at{' '}
           <a 
-            href="mailto:support@bitsecurex.tech" 
+            href="mailto:daniel@bitsecurextech.com" 
             className="text-cyber-400 hover:text-cyber-300 transition-colors"
           >
-            support@bitsecurex.tech
+            daniel@bitsecurextech.com
           </a>
         </p>
 

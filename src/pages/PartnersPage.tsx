@@ -144,7 +144,7 @@ export function PartnersPage() {
         title="Partners | Technology & Security Partnerships | BitSecureX Tech"
         description="Meet our trusted partners at BitSecureX Tech. We collaborate with industry leaders including Google Cloud, Shopify, Stripe, EC-Council, and more to deliver world-class solutions."
         keywords="partners, technology partners, Google Cloud partner, AWS partner, Shopify partner, Stripe partner, certifications, EC-Council, CompTIA"
-        url="https://bitsecurex.tech/partners"
+        url="https://bitsecurextech.com/partners"
         type="website"
       />
 

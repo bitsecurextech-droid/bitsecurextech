@@ -102,7 +102,7 @@ export function ReportsPage() {
         title="Reports & Whitepapers | Free Cybersecurity & Technology Guides | BitSecureX Tech"
         description="Download free reports, whitepapers, and guides on cybersecurity, AI automation, SaaS development, and digital marketing from BitSecureX Tech."
         keywords="reports, whitepapers, cybersecurity reports, AI whitepapers, SaaS guides, digital marketing reports, download, free resources"
-        url="https://bitsecurex.tech/reports"
+        url="https://bitsecurextech.com/reports"
         type="website"
       />
 

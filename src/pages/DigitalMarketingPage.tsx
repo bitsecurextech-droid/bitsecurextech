@@ -161,7 +161,7 @@ export function DigitalMarketingPage() {
         title="Digital Marketing Agency | SEO, PPC & Social Media Marketing | BitSecureX Tech"
         description="BitSecureX Tech offers expert digital marketing services including SEO, PPC, social media, email marketing, and lead generation. Grow your business online with our proven strategies."
         keywords="digital marketing, PPC, social media marketing, email marketing, lead generation, online advertising, Google Ads, SEO"
-        url="https://bitsecurex.tech/digital-marketing"
+        url="https://bitsecurextech.com/digital-marketing"
         type="website"
       />
 

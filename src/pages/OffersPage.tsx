@@ -124,7 +124,7 @@ export function OffersPage() {
         title="Growth Offers | Exclusive Deals on Web Development & Digital Marketing | BitSecureX Tech"
         description="Exclusive digital growth opportunities from BitSecureX Tech. Get special offers on web development, cybersecurity, SEO, and digital marketing services."
         keywords="growth offers, special offers, website deals, cybersecurity discounts, SEO packages, digital marketing offers, exclusive deals"
-        url="https://bitsecurex.tech/offers"
+        url="https://bitsecurextech.com/offers"
         type="website"
       />
 

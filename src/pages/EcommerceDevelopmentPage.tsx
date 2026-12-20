@@ -168,7 +168,7 @@ export function EcommerceDevelopmentPage() {
         title="Ecommerce Development Agency | Shopify & Online Store Solutions | BitSecureX Tech"
         description="BitSecureX Tech offers expert ecommerce development services including Shopify store setup, custom theme development, payment integration, and ecommerce growth strategies. Launch and scale your online store with our proven solutions."
         keywords="ecommerce development, Shopify store, online store, ecommerce growth, Shopify partner, Amazon store, Etsy shop, payment integration"
-        url="https://bitsecurex.tech/ecommerce-development"
+        url="https://bitsecurextech.com/ecommerce-development"
         type="website"
       />
 

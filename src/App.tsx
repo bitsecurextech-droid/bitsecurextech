@@ -1,56 +1,57 @@
-import { Component, ReactNode, Suspense, useState, useEffect } from 'react';
+import { Component, ReactNode, Suspense, lazy, useState, useEffect } from 'react';
 import { useRoute } from './lib/router';
 import { useAuth } from './lib/auth';
 import { Background } from './components/Background';
 import { ParticleBackground } from './components/ParticleBackground';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import { AIChat } from './components/AIChat';
+const AIChat = lazy(() => import('./components/AIChat').then((m) => ({ default: m.AIChat })));
 import { ScrollProgress } from './components/ScrollProgress';
 import { CustomCursor } from './components/CustomCursor';
-import { LoadingScreen } from './components/LoadingScreen';
 import { supabase } from './lib/supabase';
 
 import { HomePage } from './pages/HomePage';
-import { ServicesPage } from './pages/ServicesPage';
-import { ServiceDetailPage } from './pages/ServiceDetailPage';
-import { OffersPage } from './pages/OffersPage';
-import { CybersecurityPage } from './pages/CybersecurityPage';
-import { PortfolioPage } from './pages/PortfolioPage';
-import { CaseStudyPage } from './pages/CaseStudyPage';
-import { BlogPage } from './pages/BlogPage';
-import { BlogPostPage } from './pages/BlogPostPage';
+const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })));
+const OffersPage = lazy(() => import('./pages/OffersPage').then((m) => ({ default: m.OffersPage })));
+const CybersecurityPage = lazy(() => import('./pages/CybersecurityPage').then((m) => ({ default: m.CybersecurityPage })));
+const PortfolioPage = lazy(() => import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage })));
+const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage').then((m) => ({ default: m.CaseStudyPage })));
+const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
 import { NotFoundPage } from './pages/NotFoundPage';
-import { ToolsPage } from './pages/ToolsPage';
-import { ContactPage } from './pages/ContactPage';
-import { AboutPage } from './pages/AboutPage';
-import { PricingPage } from './pages/PricingPage';
-import { DigitalEcosystemPage } from './pages/DigitalEcosystemPage';
-import { WebDevelopmentPage } from './pages/WebDevelopmentPage';
-import { SoftwareSolutionsPage } from './pages/SoftwareSolutionsPage';
-import { AIAutomationPage } from './pages/AIAutomationPage';
-import { CloudSolutionsPage } from './pages/CloudSolutionsPage';
-import { MobileAppDevelopmentPage } from './pages/MobileAppDevelopmentPage';
-import { DigitalMarketingPage } from './pages/DigitalMarketingPage';
-import { SEOPage } from './pages/SEOPage';
-import { SocialMediaMarketingPage } from './pages/SocialMediaMarketingPage';
-import { ContentMarketingPage } from './pages/ContentMarketingPage';
-import { PenetrationTestingPage } from './pages/PenetrationTestingPage';
-import { EcommerceDevelopmentPage } from './pages/EcommerceDevelopmentPage';
-import { ShopifyStoresPage } from './pages/ShopifyStoresPage';
-import { MarketplacePage } from './pages/MarketplacePage';
-import { CareersPage } from './pages/CareersPage';
-import { PartnersPage } from './pages/PartnersPage';
-import { ReportsPage } from './pages/ReportsPage';
-import { ReviewsPage } from './pages/ReviewsPage';
-import { DisclosurePage } from './pages/DisclosurePage';
-import { BugBountyPage } from './pages/BugBountyPage';
-import { CalculatorPage } from './pages/CalculatorPage';
+const ToolsPage = lazy(() => import('./pages/ToolsPage').then((m) => ({ default: m.ToolsPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const PricingPage = lazy(() => import('./pages/PricingPage').then((m) => ({ default: m.PricingPage })));
+const DigitalEcosystemPage = lazy(() => import('./pages/DigitalEcosystemPage').then((m) => ({ default: m.DigitalEcosystemPage })));
+const WebDevelopmentPage = lazy(() => import('./pages/WebDevelopmentPage').then((m) => ({ default: m.WebDevelopmentPage })));
+const SoftwareSolutionsPage = lazy(() => import('./pages/SoftwareSolutionsPage').then((m) => ({ default: m.SoftwareSolutionsPage })));
+const AIAutomationPage = lazy(() => import('./pages/AIAutomationPage').then((m) => ({ default: m.AIAutomationPage })));
+const CloudSolutionsPage = lazy(() => import('./pages/CloudSolutionsPage').then((m) => ({ default: m.CloudSolutionsPage })));
+const MobileAppDevelopmentPage = lazy(() => import('./pages/MobileAppDevelopmentPage').then((m) => ({ default: m.MobileAppDevelopmentPage })));
+const DigitalMarketingPage = lazy(() => import('./pages/DigitalMarketingPage').then((m) => ({ default: m.DigitalMarketingPage })));
+const SEOPage = lazy(() => import('./pages/SEOPage').then((m) => ({ default: m.SEOPage })));
+const SocialMediaMarketingPage = lazy(() => import('./pages/SocialMediaMarketingPage').then((m) => ({ default: m.SocialMediaMarketingPage })));
+const ContentMarketingPage = lazy(() => import('./pages/ContentMarketingPage').then((m) => ({ default: m.ContentMarketingPage })));
+const PenetrationTestingPage = lazy(() => import('./pages/PenetrationTestingPage').then((m) => ({ default: m.PenetrationTestingPage })));
+const EcommerceDevelopmentPage = lazy(() => import('./pages/EcommerceDevelopmentPage').then((m) => ({ default: m.EcommerceDevelopmentPage })));
+const ShopifyStoresPage = lazy(() => import('./pages/ShopifyStoresPage').then((m) => ({ default: m.ShopifyStoresPage })));
+const MarketplacePage = lazy(() => import('./pages/MarketplacePage').then((m) => ({ default: m.MarketplacePage })));
+const CareersPage = lazy(() => import('./pages/CareersPage').then((m) => ({ default: m.CareersPage })));
+const PartnersPage = lazy(() => import('./pages/PartnersPage').then((m) => ({ default: m.PartnersPage })));
+const ReportsPage = lazy(() => import('./pages/ReportsPage').then((m) => ({ default: m.ReportsPage })));
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage })));
+const DisclosurePage = lazy(() => import('./pages/DisclosurePage').then((m) => ({ default: m.DisclosurePage })));
+const BugBountyPage = lazy(() => import('./pages/BugBountyPage').then((m) => ({ default: m.BugBountyPage })));
+const CalculatorPage = lazy(() => import('./pages/CalculatorPage').then((m) => ({ default: m.CalculatorPage })));
 import { MaintenancePage } from './pages/MaintenancePage';
-import { GHLPage } from './pages/GHLPage';
+const PrivacyPolicyPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage })));
+const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.TermsPage })));
+const GHLPage = lazy(() => import('./pages/GHLPage').then((m) => ({ default: m.GHLPage })));
 
-import { PortalPage } from './pages/PortalPage';
-import AdminPage from './pages/admin';
+const PortalPage = lazy(() => import('./pages/PortalPage').then((m) => ({ default: m.PortalPage })));
+const AdminPage = lazy(() => import('./pages/admin'));
 
 class ErrorBoundary extends Component<{ children: ReactNode }> {
   state = { hasError: false, error: null as any };
@@ -189,11 +190,12 @@ function App() {
   else if (path === '/disclosure') PageComponent = DisclosurePage;
   else if (path === '/bug-bounty') PageComponent = BugBountyPage;
   else if (path === '/gohighlevel') PageComponent = GHLPage;
+  else if (path === '/privacy-policy' || path === '/privacy') PageComponent = PrivacyPolicyPage;
+  else if (path === '/terms' || path === '/terms-of-service') PageComponent = TermsPage;
 
   return (
     <ErrorBoundary>
       <div className="relative min-h-screen">
-        <LoadingScreen />
         <Background />
         <ParticleBackground />
         <CustomCursor />
@@ -209,7 +211,9 @@ function App() {
 
         {path !== '/admin' && <Footer />}
 
-        <AIChat />
+        <Suspense fallback={null}>
+          <AIChat />
+        </Suspense>
       </div>
     </ErrorBoundary>
   );
