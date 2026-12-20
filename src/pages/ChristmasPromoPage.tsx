@@ -14,7 +14,15 @@ const DISCOUNT = '50%';
 const MAIN_SITE = 'https://bitsecurextech.com';
 const WHATSAPP = 'https://wa.me/447453402487?text=' + encodeURIComponent("Hi BitSecureX, I'd like to claim the New Year offer.");
 
-const clients = ['Yemwave', 'Ghost Shell', 'Growzaar Creator', 'Orbit Finance', 'Building Blocks Academy', 'Shopify Partner'];
+// Client links: add a URL to show a name as a link (empty = plain text)
+const clients: { name: string; url: string }[] = [
+  { name: 'Yemwave', url: '' },
+  { name: 'Ghost Shell', url: 'https://ghostshellops.com' },
+  { name: 'Growzaar Creator', url: '' },
+  { name: 'Orbit Finance', url: '' },
+  { name: 'Building Blocks Academy', url: 'https://building-blocks-academy.vercel.app' },
+  { name: 'Shopify Partner', url: `${'https://bitsecurextech.com'}/shopify-stores` },
+];
 
 const faqs = [
   { q: 'When does the offer end?', a: `Book by 10 January 2027 to lock in ${DISCOUNT} off. Your project can start later; the booking date is what counts.` },
@@ -44,6 +52,8 @@ const PAGE_CSS = `
   background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 1px rgba(255,255,255,.14); backdrop-filter: blur(10px); transition: background .2s; }
 .xp .btn-glass:hover { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.07)); }
 .xp .glass { background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02) 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.8); backdrop-filter: blur(14px); }
+.xp .red-pill { color:#fff; background: linear-gradient(180deg, #e63946 0%, #b5172b 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px -6px rgba(214,40,57,.7); }
+.xp .red-text { color:#ff6b78; }
 .xp .hairline { box-shadow: 0 0 0 1px rgba(232,199,132,.35); }
 .xp :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .xp .twinkle { position:absolute; width:3px; height:3px; border-radius:999px; background:#fff; box-shadow:0 0 8px 2px rgba(255,240,200,.7); animation: xp-tw 4s ease-in-out infinite; }
@@ -110,8 +120,8 @@ function GiftedWebsite() {
           <path d="M30 40 C40 30, 58 34, 70 48" stroke="#fff6dc" strokeOpacity=".7" strokeWidth="2" fill="none" />
         </svg>
         <div className="absolute -right-2 top-6 rotate-[8deg] sm:-right-6">
-          <div className="relative rounded-xl px-5 py-3 text-center text-[#2a1a04] shadow-[0_12px_30px_-8px_rgba(0,0,0,.6)] [background:linear-gradient(180deg,#fff3d1,#e8c784_60%,#c99a4a)]">
-            <span className="absolute left-1/2 top-1.5 h-2 w-2 -translate-x-1/2 rounded-full bg-[#2a1a04]/70" />
+          <div className="relative rounded-xl px-5 py-3 text-center text-white shadow-[0_12px_30px_-8px_rgba(0,0,0,.6)] ring-1 ring-[#ffd6a0]/60 [background:linear-gradient(180deg,#ef4656,#c1121f_60%,#8f0d18)]">
+            <span className="absolute left-1/2 top-1.5 h-2 w-2 -translate-x-1/2 rounded-full bg-[#ffe7b0]" />
             <p className="serif mt-1 text-3xl font-bold leading-none">{DISCOUNT}</p>
             <p className="text-[11px] font-semibold">off until 10 Jan</p>
           </div>
@@ -178,13 +188,13 @@ export function ChristmasPromoPage() {
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-28 lg:pt-14">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-[var(--gold-hi)] hairline">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--gold)]" /> New Year offer, ends 10 January
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d5e]" /> <span className="red-text font-semibold">{DISCOUNT} off</span> New Year offer, ends 10 January
             </p>
             <h1 className="serif mt-6 text-[44px] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[60px] xl:text-[76px]">
               Don't start <span className="foil">2027</span> without a website that sells for you.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--mist)]">
-              Your customers are searching right now. Get a premium business website or Shopify store at <strong className="font-semibold text-[var(--ivory)]">{DISCOUNT} off</strong>, plus a free security check of the site you have today.
+              Your customers are searching right now. Get a premium business website or Shopify store at <strong className="red-text font-bold">{DISCOUNT} off</strong>, plus a free security check of the site you have today.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -222,14 +232,19 @@ export function ChristmasPromoPage() {
       <section className="border-y border-white/[0.07] bg-white/[0.02] py-9">
         <p className="text-center text-sm text-[var(--mist)]">Trusted by businesses worldwide</p>
         <div className="mx-auto mt-4 flex max-w-6xl flex-wrap items-center justify-center gap-x-12 gap-y-3 px-5">
-          {clients.map((c) => <span key={c} className="serif text-xl font-medium text-[var(--ivory)]/85">{c}</span>)}
+          {clients.map((c) => c.url ? (
+            <a key={c.name} href={c.url} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('site_click', { link_text: `Client: ${c.name}`, link_url: c.url })}
+              className="serif text-xl font-medium text-[var(--ivory)]/85 underline decoration-[var(--gold)]/40 decoration-1 underline-offset-[6px] transition-colors hover:text-[var(--gold-hi)] hover:decoration-[var(--gold)]">{c.name}</a>
+          ) : (
+            <span key={c.name} className="serif text-xl font-medium text-[var(--ivory)]/85">{c.name}</span>
+          ))}
         </div>
       </section>
 
       {/* ===== OFFERS ===== */}
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <h2 className="serif max-w-2xl text-4xl font-semibold leading-tight sm:text-5xl">Choose your New Year upgrade</h2>
-        <p className="mt-4 max-w-xl text-[var(--mist)]">Two ways to grow, both at {DISCOUNT} off. And a free security check either way.</p>
+        <p className="mt-4 max-w-xl text-[var(--mist)]">Two ways to grow, both at <span className="red-text font-semibold">{DISCOUNT} off</span>. And a free security check either way.</p>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {[
@@ -237,7 +252,7 @@ export function ChristmasPromoPage() {
             { i: 'Shopify store' as Interest, icon: ShoppingBag, title: 'A Shopify store', pitch: 'For brands ready to sell online, built by a Shopify Partner.', points: ['Premium theme design and setup', 'Products, payments and shipping', 'Product pages built to convert', 'Launch support included'] },
           ].map((o) => (
             <div key={o.title} className="glass relative flex flex-col overflow-hidden rounded-[28px] p-8 sm:p-10">
-              <div className="absolute right-8 top-8 rounded-full px-3 py-1 text-sm font-semibold text-[#2a1a04] [background:linear-gradient(180deg,#fff3d1,#e8c784)]">{DISCOUNT} off</div>
+              <div className="red-pill absolute right-8 top-8 rounded-full px-3.5 py-1 text-sm font-bold">{DISCOUNT} off</div>
               <o.icon className="h-8 w-8 text-[var(--gold)]" />
               <h3 className="serif mt-6 text-3xl font-semibold">{o.title}</h3>
               <p className="mt-2 text-[var(--mist)]">{o.pitch}</p>
@@ -355,10 +370,24 @@ export function ChristmasPromoPage() {
         <h2 className="serif mx-auto max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl">
           Make <span className="foil">2027</span> the year customers find you first.
         </h2>
-        <p className="mx-auto mt-5 max-w-lg text-[var(--mist)]">{DISCOUNT} off websites and Shopify stores ends on 10 January.</p>
+        <p className="mx-auto mt-5 max-w-lg text-[var(--mist)]"><span className="red-text font-semibold">{DISCOUNT} off</span> websites and Shopify stores ends on 10 January.</p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="#claim" className="btn-gold text-[17px]">Claim {DISCOUNT} off <ArrowRight className="h-5 w-5" /></a>
           <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-glass"><MessageCircle className="h-5 w-5" /> Ask on WhatsApp</a>
+        </div>
+      </section>
+
+      {/* ===== SEE OUR WORK (last section) ===== */}
+      <section className="border-t border-white/[0.07] px-5 py-20 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <div>
+            <h2 className="serif text-3xl font-semibold sm:text-4xl">See what we've built</h2>
+            <p className="mt-3 max-w-xl text-[var(--mist)]">Browse real websites, stores and security projects we've delivered, and read how they helped each business grow.</p>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <a href={`${MAIN_SITE}/portfolio`} onClick={() => trackEvent('cta_click', { link_text: 'Promo: View portfolio' })} className="btn-gold">View our portfolio <ArrowRight className="h-5 w-5" /></a>
+            <a href={`${MAIN_SITE}/case-studies`} onClick={() => trackEvent('cta_click', { link_text: 'Promo: Read case studies' })} className="btn-glass">Read case studies <ArrowRight className="h-5 w-5" /></a>
+          </div>
         </div>
       </section>
 
