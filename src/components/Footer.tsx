@@ -197,7 +197,7 @@ export default function Footer() {
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Get security insights, tech updates, and exclusive offers.
             </p>
-            <form onSubmit={subscribe} className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <form name="Footer newsletter" onSubmit={subscribe} className="mt-4 flex flex-col gap-3 sm:flex-row">
               <div className="relative flex-1">
                 <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input

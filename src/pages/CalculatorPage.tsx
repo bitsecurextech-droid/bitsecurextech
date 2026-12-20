@@ -280,7 +280,7 @@ export function CalculatorPage() {
                     <p className="font-medium text-cyber-700">{type.label}</p>
                     <p className="text-cyber-600">Est. ${range.low.toLocaleString()} - ${range.high.toLocaleString()} {negotiable && '· Negotiable'}</p>
                   </div>
-                  <form onSubmit={submitLead} className="space-y-3">
+                  <form name="Calculator quote" onSubmit={submitLead} className="space-y-3">
                     <input required placeholder="Your Name" value={lead.name} onChange={e => setLead({ ...lead, name: e.target.value })} className="input-field-light" />
                     <input required type="email" placeholder="Email Address" value={lead.email} onChange={e => setLead({ ...lead, email: e.target.value })} className="input-field-light" />
                     <input placeholder="Phone Number" value={lead.phone} onChange={e => setLead({ ...lead, phone: e.target.value })} className="input-field-light" />

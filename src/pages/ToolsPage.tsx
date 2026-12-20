@@ -367,7 +367,7 @@ function SecurityAssessmentForm() {
             <p className="text-xs text-slate-400">Submit your assets for a professional security assessment</p>
           </div>
         </div>
-        <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
+        <form name="Tools request" onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-slate-300">Website URL</label>
             <input

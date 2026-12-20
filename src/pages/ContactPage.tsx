@@ -1,11 +1,27 @@
-import { useState, useMemo } from 'react';
-import { Mail, MapPin, Send, Calendar, CheckCircle2, Loader2, Clock, Globe2, Share2, Calculator, Check, DollarSign, X, ExternalLink, ShieldCheck } from 'lucide-react';
+import { useState, useMemo, useEffect } from 'react';
+import { Mail, MapPin, Send, Calendar, CheckCircle2, Loader2, Clock, Globe2, Share2, Calculator, Check, DollarSign, X, ExternalLink, ShieldCheck, MessageCircle } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { SEO } from '../components/SEO';
 import { supabase } from '../lib/supabase';
 import { sendTelegram, formatLeadMessage } from '../lib/telegram';
 import { contactFormTypes } from '../lib/data';
 import { useNavigate } from '../lib/router';
+import { trackEvent } from '../lib/analytics';
+
+// ============================================================
+// WHATSAPP AGENTS — loaded from Admin → Agents (admin_agents table)
+// Add, edit or switch off agents there; no code change needed.
+// The WhatsApp field accepts a number (+44 7453 402487), a
+// WhatsApp username (bitsecurextech) or a full wa.me link.
+// ============================================================
+type Agent = { id: string; name: string; role: string | null; whatsapp: string | null };
+
+function whatsappLink(value: string): string {
+  const v = value.trim();
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/[a-z]/i.test(v)) return `https://wa.me/${v.replace(/^@/, '')}`;
+  return `https://wa.me/${v.replace(/\D/g, '')}`;
+}
 
 const fiverrSpecialists = [
   { name: 'BitsecureX Lab', role: 'Lead Penetration Tester', tagline: 'CEH-certified offensive security, full-scope penetration testing and vulnerability assessment.', profileUrl: 'https://www.fiverr.com/bitsecxlab', gigUrl: 'https://www.fiverr.com/s/qDEwLmX', avatar: 'BL' },
@@ -138,6 +154,17 @@ export function ContactPage() {
   const [formType, setFormType] = useState('general');
   const [form, setForm] = useState({ name: '', email: '', company: '', service: services[0], message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [agents, setAgents] = useState<Agent[]>([]);
+
+  useEffect(() => {
+    supabase
+      .from('admin_agents')
+      .select('id, name, role, whatsapp')
+      .eq('is_active', true)
+      .not('whatsapp', 'is', null)
+      .order('created_at', { ascending: true })
+      .then(({ data }) => { if (data) setAgents((data as Agent[]).filter((a) => a.whatsapp?.trim())); });
+  }, []);
   const [emailSub, setEmailSub] = useState('');
   const [subStatus, setSubStatus] = useState<'idle' | 'success'>('idle');
   const [selectedSlot, setSelectedSlot] = useState('');
@@ -175,6 +202,7 @@ export function ContactPage() {
     });
     await sendTelegram(formatLeadMessage(`Contact: ${ft?.label ?? formType}`, leadData));
     setStatus(error ? 'error' : 'success');
+    if (!error) trackEvent('generate_lead', { form_name: `Contact: ${ft?.label ?? formType}`, service: leadData.service });
     if (!error) { setForm({ name: '', email: '', company: '', service: services[0], message: '' }); setSelectedSlot(''); }
   };
 
@@ -183,6 +211,7 @@ export function ContactPage() {
     if (!emailSub.trim()) return;
     sendTelegram(formatLeadMessage('Newsletter Subscription', { email: emailSub }));
     setSubStatus('success'); setEmailSub('');
+    trackEvent('sign_up', { method: 'newsletter' });
   };
 
   const share = () => {
@@ -206,6 +235,7 @@ export function ContactPage() {
     });
     await sendTelegram(formatLeadMessage('Calculator Quote Request', leadData));
     setLeadStatus('success');
+    trackEvent('generate_lead', { form_name: 'Calculator Quote Request', service: type.label, value: total, currency: 'USD' });
   };
 
   return (
@@ -279,6 +309,31 @@ export function ContactPage() {
                     <p className="flex items-center gap-3 text-slate-300"><Clock className="h-4 w-4 text-cyber-400 shrink-0" /> Mon–Fri, 9am–6pm</p>
                     <p className="flex items-center gap-3 text-slate-300"><Globe2 className="h-4 w-4 text-cyber-400 shrink-0" /> Serving clients globally</p>
                   </div>
+
+                  {agents.length > 0 && (
+                    <div className="mt-5 border-t border-white/10 pt-5">
+                      <p className="mb-3 text-xs uppercase tracking-wider text-slate-400">Chat with us on WhatsApp</p>
+                      <div className="space-y-2.5">
+                        {agents.map((a) => (
+                          <a
+                            key={a.id}
+                            href={whatsappLink(a.whatsapp!)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between gap-3 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-3 transition-colors hover:border-green-400/60 hover:bg-green-500/20"
+                          >
+                            <span>
+                              <span className="block text-sm font-semibold text-white">{a.role || a.name}</span>
+                              <span className="block text-xs text-slate-400">{a.whatsapp}</span>
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-green-400">
+                              <MessageCircle className="h-4 w-4" /> WhatsApp
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="rounded-2xl glass p-6">
@@ -300,7 +355,7 @@ export function ContactPage() {
                   {subStatus === 'success' ? (
                     <p className="mt-4 flex items-center gap-2 rounded-lg bg-electric-500/10 px-3 py-2.5 text-sm text-electric-400"><CheckCircle2 className="h-4 w-4" /> Subscribed! Check your inbox.</p>
                   ) : (
-                    <form onSubmit={subscribe} className="mt-4 flex gap-2">
+                    <form name="Contact page newsletter" onSubmit={subscribe} className="mt-4 flex gap-2">
                       <input value={emailSub} onChange={(e) => setEmailSub(e.target.value)} type="email" placeholder="you@email.com" className="input-field flex-1" />
                       <button type="submit" className="btn-primary shrink-0">Subscribe</button>
                     </form>
@@ -310,7 +365,7 @@ export function ContactPage() {
             </Reveal>
 
             <Reveal delay={100}>
-              <form onSubmit={submit} className="rounded-3xl glass-strong p-7 lg:p-9">
+              <form name="Contact form" onSubmit={submit} className="rounded-3xl glass-strong p-7 lg:p-9">
                 <div className="mb-5">
                   <p className="mb-2 text-sm font-medium text-slate-300">Inquiry type</p>
                   <div className="flex flex-wrap gap-2">
@@ -495,7 +550,7 @@ export function ContactPage() {
                     <p className="font-medium text-cyber-700">{type.label}</p>
                     <p className="text-cyber-600">Est. ${range.low.toLocaleString()} - ${range.high.toLocaleString()} {negotiable && '· Negotiable'}</p>
                   </div>
-                  <form onSubmit={submitLead} className="space-y-3">
+                  <form name="Contact calculator quote" onSubmit={submitLead} className="space-y-3">
                     <input required placeholder="Your Name" value={lead.name} onChange={e => setLead({ ...lead, name: e.target.value })} className="input-field-light" />
                     <input required type="email" placeholder="Email Address" value={lead.email} onChange={e => setLead({ ...lead, email: e.target.value })} className="input-field-light" />
                     <input placeholder="Phone Number" value={lead.phone} onChange={e => setLead({ ...lead, phone: e.target.value })} className="input-field-light" />

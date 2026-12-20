@@ -195,7 +195,7 @@ export function ReviewsPage() {
 
             <div className="mx-auto mt-12 max-w-2xl">
               <Reveal>
-                <form onSubmit={submit} className="card-white rounded-3xl p-8 shadow-lg border border-slate-100">
+                <form name="Review submission" onSubmit={submit} className="card-white rounded-3xl p-8 shadow-lg border border-slate-100">
                   <div className="flex items-center gap-3 mb-6">
                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-cyber-500 to-electric-500">
                       <MessageSquare className="h-5 w-5 text-white" />

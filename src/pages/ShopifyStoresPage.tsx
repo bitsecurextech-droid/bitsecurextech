@@ -153,7 +153,7 @@ export function ShopifyStoresPage() {
               <p className="mt-2 text-slate-400">Fill out the form and we'll get back to you within 24 hours.</p>
             </div>
             {success && <div className="mb-6 rounded-xl bg-electric-500/10 p-4 text-center text-electric-300 border border-electric-500/30">✅ Request sent! We'll contact you shortly.</div>}
-            <form onSubmit={handleSubmit} className="space-y-4 glass p-8 rounded-2xl">
+            <form name="Shopify store enquiry" onSubmit={handleSubmit} className="space-y-4 glass p-8 rounded-2xl">
               <div><label className="text-xs uppercase tracking-wider text-slate-400">Name *</label><input required value={name} onChange={e => setName(e.target.value)} className="input-field mt-1" /></div>
               <div className="grid gap-4 md:grid-cols-2">
                 <div><label className="text-xs uppercase tracking-wider text-slate-400">Email *</label><input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="input-field mt-1" /></div>

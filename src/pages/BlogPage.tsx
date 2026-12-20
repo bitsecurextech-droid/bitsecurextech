@@ -422,7 +422,7 @@ export function BlogPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+            <form name="Blog form" onSubmit={handleSubmit} className="mt-4 space-y-4">
               <div>
                 <label className="mb-1 block text-xs font-medium uppercase tracking-wider text-slate-400">Title *</label>
                 <input

@@ -171,7 +171,7 @@ export function DisclosurePage() {
 
             {/* Bug report form */}
             <Reveal delay={100}>
-              <form onSubmit={submit} className="rounded-3xl glass-strong p-7 lg:p-9">
+              <form name="Vulnerability disclosure" onSubmit={submit} className="rounded-3xl glass-strong p-7 lg:p-9">
                 <div className="flex items-center gap-3">
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyber-500 to-electric-500">
                     <Bug className="h-5 w-5 text-white" />

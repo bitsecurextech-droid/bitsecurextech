@@ -233,7 +233,7 @@ function TerminalBox() {
       <div ref={scrollRef} className="mt-2 h-36 overflow-y-auto font-mono text-[10px] leading-relaxed">
         {lines.map((l, i) => <div key={i} className={`terminal-line ${l.user ? 'text-cyber-400' : 'text-slate-300'}`} style={{ animationDelay: `${i * 30}ms` }}>{l.text}</div>)}
         {bootDone && (
-          <form onSubmit={(e) => { e.preventDefault(); runCommand(input); setInput(''); }} className="mt-1 flex">
+          <form name="Hero terminal" onSubmit={(e) => { e.preventDefault(); runCommand(input); setInput(''); }} className="mt-1 flex">
             <span className="text-electric-500">$</span>
             <input 
               value={input} 

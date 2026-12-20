@@ -110,7 +110,7 @@ export function AIChat() {
             </div>
           )}
 
-          <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex items-center gap-2 border-t border-white/10 p-3">
+          <form name="AI chat" onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex items-center gap-2 border-t border-white/10 p-3">
             <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask anything…" className="flex-1 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyber-400/50" />
             <button type="submit" className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-cyber-500 to-electric-500 transition-transform hover:scale-105 active:scale-95" aria-label="Send"><Send className="h-4 w-4 text-white" /></button>
           </form>
