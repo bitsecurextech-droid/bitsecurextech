@@ -62,10 +62,12 @@ const META_BOOSTS = [
 const SEO_CURVE = [40, 38, 22, 20, 30, 55, 70, 80, 95, 105, 120, 150, 200, 320, 300, 340, 260, 380, 360, 400, 300, 420, 380, 400];
 
 const PROOF = [
+  { src: '/proof/gobike-store-sales.webp', w: 935, h: 462, title: 'E-bike store sales', note: 'Store sales, Nov 2026 vs Nov 2025' },
+  { src: '/proof/gobike-meta-ads.webp', w: 1164, h: 448, title: 'E-bike store Meta Ads', note: 'Meta Ads campaigns, Nov 2026' },
   { src: '/proof/meta-jewellery-campaigns.webp', w: 1100, h: 1160, title: 'Jewellery and watch store', note: 'Meta Ads, website-visitor campaigns, Mar 26 – Apr 25' },
   { src: '/proof/shopify-store-sales.webp', w: 745, h: 408, title: 'Shopify store', note: 'Shopify Analytics: gross sales and orders fulfilled' },
   { src: '/proof/seo-online-store.webp', w: 1018, h: 433, title: 'Online store SEO', note: 'Google Search Console, Mar – Jun 2024' },
-  { src: '/proof/seo-service-website.webp', w: 1011, h: 386, title: 'Service website SEO', note: 'Google Search Console, Nov 2024 – Nov 2025' },
+  { src: '/proof/seo-service-website.webp', w: 1011, h: 386, title: 'Clothing store SEO', note: 'Google Search Console, Nov 2024 – Nov 2025' },
 ];
 
 const fmt = (n: number) => n.toLocaleString('en-GB');
@@ -371,6 +373,47 @@ export function GrowthPage() {
           <p className="mt-4 text-[17px] text-[var(--muted)] max-w-2xl">Numbers taken from the ad platforms and stores themselves. Clients are kept anonymous; the original screenshots are below.</p>
 
           <div className="mt-10 grid lg:grid-cols-3 gap-5">
+            {/* E-bike store case */}
+            <article className="glass-dark lift p-6 md:p-8 lg:col-span-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[12.5px] font-semibold text-[var(--sky)]">Australian e-bike store · Google Ads, Meta Ads, email and SEO</p>
+                  <h3 className="text-[22px] md:text-[26px] font-bold mt-1 text-white">Sales more than doubled year on year in November 2026</h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold text-[var(--sky)]"><ShieldCheck className="h-3.5 w-3.5" /> Store and Meta Ads data</span>
+              </div>
+              <div className="mt-7 grid md:grid-cols-[1.2fr_1fr] gap-8 items-end">
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { l: 'Total sales', v: <>A$<Counter to={498821} run={resOn} /></> },
+                    { l: 'Orders', v: <Counter to={343} run={resOn} /> },
+                    { l: 'Sales vs Nov 2025', v: <>+<Counter to={116} suffix="%" run={resOn} /></> },
+                    { l: 'Orders vs Nov 2025', v: <>+<Counter to={147} suffix="%" run={resOn} /></> },
+                  ].map((k) => (
+                    <div key={k.l} className="rounded-2xl bg-white/[.06] border border-white/10 p-4">
+                      <p className="text-[22px] md:text-[24px] font-bold tracking-tight text-white">{k.v}</p>
+                      <p className="text-[12px] text-[#9fb6d9] mt-0.5">{k.l}</p>
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <p className="text-[12.5px] font-semibold text-[#9fb6d9] mb-3">Total sales, November</p>
+                  {[{ y: '2025', v: 231096 }, { y: '2026', v: 498821 }].map((r) => (
+                    <div key={r.y} className="flex items-center gap-3 mb-3">
+                      <span className="w-10 text-[13px] text-[#cfe0fb]">{r.y}</span>
+                      <div className="flex-1 h-9 rounded-xl bg-white/[.06] overflow-hidden">
+                        <div className="h-full rounded-xl bg-gradient-to-r from-[#7cc4ff] to-[#2f7bff] shadow-[0_0_24px_rgba(47,123,255,.7)] transition-[width] duration-[1400ms] ease-out flex items-center justify-end pr-3"
+                          style={{ width: resOn ? `${(r.v / 498821) * 100}%` : '0%' }}>
+                          <span className="text-[12.5px] font-semibold text-white tnum">A${fmt(r.v)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                  <p className="mt-2 text-[11.5px] text-[#9fb6d9]">Meta Ads alone reported 216 purchases at 14.85x return on ad spend. We report the store's real orders, not platform claims.</p>
+                </div>
+              </div>
+            </article>
+
             {/* Meta case */}
             <article className="glass lift p-6 lg:col-span-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -419,7 +462,7 @@ export function GrowthPage() {
               <p className="mt-4 text-[12px] text-[var(--muted)]">Mar – Jun 2024 · 4.1% click rate · Google Search Console</p>
             </article>
             <article className="glass lift p-6">
-              <p className="text-[12.5px] font-semibold text-[var(--blue2)]">Service website · SEO</p>
+              <p className="text-[12.5px] font-semibold text-[var(--blue2)]">Clothing store · SEO</p>
               <h3 className="text-[20px] font-bold mt-1">Search impressions jumped in October 2025</h3>
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <div className="rounded-2xl bg-white/80 border border-white p-3.5"><p className="text-[24px] font-bold">6.56K</p><p className="text-[12px] text-[var(--muted)]">Clicks</p></div>
@@ -444,7 +487,7 @@ export function GrowthPage() {
         <div className="mx-auto max-w-7xl px-5">
           <h3 className="text-[26px] md:text-[32px] font-bold tracking-[-0.02em]">The original screenshots</h3>
           <p className="mt-2 text-[15px] text-[var(--muted)]">Straight from Meta, Shopify and Google. Tap any screenshot to see it full size.</p>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {PROOF.map((p, i) => (
               <button key={p.src} type="button" onClick={() => { setProof(i); trackEvent('cta_click', { link_text: `Proof: ${p.title}` }); }}
                 className="glass lift text-left p-3 group">
