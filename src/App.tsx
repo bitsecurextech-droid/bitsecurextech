@@ -157,7 +157,11 @@ function App() {
 
   // Growth network page: standalone on growth.bitsecurextech.com (and /growth on the main site)
   const isGrowthHost = typeof window !== 'undefined' && window.location.hostname.startsWith('growth.');
-  if (path === '/growth' || (isGrowthHost && path !== '/privacy-policy' && path !== '/terms')) {
+  if (path === '/growth' && typeof window !== 'undefined' && window.location.hostname.endsWith('bitsecurextech.com') && !isGrowthHost) {
+    window.location.replace('https://growth.bitsecurextech.com/');
+    return null;
+  }
+  if (path === '/growth' || path.startsWith('/growth/') || (isGrowthHost && path !== '/privacy-policy' && path !== '/terms')) {
     return (
       <ErrorBoundary>
         <Suspense fallback={<div className="min-h-screen bg-[#f6f9ff]" />}>

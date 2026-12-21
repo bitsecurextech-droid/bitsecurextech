@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight, Check, Mail, MessageSquare, Search, ShoppingBag, Users, Megaphone, Target,
   Repeat, Sparkles, Gauge, Share2, CalendarDays, Pin, MessagesSquare, ShieldCheck, Lock, Eye, Globe2,
-  ChevronDown, Layers,
+  ChevronDown, Layers, Star, Quote,
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { supabase } from '../lib/supabase';
@@ -185,6 +185,90 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.gx *{transition:none!important;animation:none!important}.gx .gx-draw{stroke-dashoffset:0}.gx .gx-fade,.gx .reveal{opacity:1;transform:none}}
 `;
 
+const FAQS = [
+  { q: 'Does my budget include ad spend?', a: 'Your plan shows exactly how much goes to ad spend and how much to our management fee, before you agree to anything. You can set the split, and the ad money is paid straight to Google, Meta or TikTok.' },
+  { q: 'How soon will I see results?', a: 'Traffic usually starts in the first week of a paid campaign. Sales take longer: most stores need 2–4 weeks of testing before we scale what works. SEO takes 3–6 months.' },
+  { q: 'Is there a minimum contract?', a: 'No long lock-in. Campaigns run month to month, and we agree the first test period with you before we start.' },
+  { q: 'Which businesses do you work with?', a: 'Mainly Shopify and online stores (fashion, jewellery, beauty, home, gadgets, e-bikes and more), plus service businesses that want leads. We tell you honestly if our audience is not a fit for your product.' },
+  { q: 'How do I know the results are real?', a: 'You get weekly reports with spend, traffic, orders and revenue, checked against your own store orders, not just what the ad platforms claim. You keep full access to your ad accounts and store.' },
+  { q: 'Is my data and my customers\u2019 data safe?', a: 'Yes. We only use consent-based lists, never share or sell member details, and keep client names private unless you ask to be featured.' },
+];
+
+type Review = { id: string; name: string; role: string | null; company: string | null; rating: number; text: string };
+
+function TestimonialPage() {
+  const [f, setF] = useState({ name: '', business: '', show: 'anonymous', rating: 5, text: '', consent: false });
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!f.consent) return;
+    setStatus('loading');
+    try {
+      const { error } = await supabase.from('public_reviews').insert({
+        name: f.name, role: f.business || null, company: f.show === 'named' ? f.business : null,
+        project: `Growth testimonial (${f.show === 'named' ? 'show name and business' : 'show first name and business type only'})`,
+        rating: f.rating, text: f.text, status: 'Pending',
+      });
+      if (error) throw error;
+    } catch { setStatus('error'); return; }
+    void sendTelegram(formatLeadMessage('New Client Testimonial', { name: f.name, business: f.business, display: f.show, rating: `${f.rating}/5`, testimonial: f.text }));
+    setStatus('success');
+    trackEvent('form_submitted', { form_name: 'Growth testimonial' });
+  };
+  return (
+    <section className="bg-mesh min-h-[80vh] pt-16 pb-24">
+      <div className="mx-auto max-w-2xl px-5">
+        <h1 className="text-[34px] md:text-[44px] font-bold tracking-[-0.03em] leading-[1.08]">How was working with us?</h1>
+        <p className="mt-4 text-[17px] text-[var(--muted)]">A few honest lines help other business owners decide. It takes a minute.</p>
+        {status === 'success' ? (
+          <div className="glass glow mt-10 p-10 text-center">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--blue)] text-white shadow-[0_0_30px_rgba(47,123,255,.7)]"><Check className="h-7 w-7" /></span>
+            <h2 className="mt-5 text-[24px] font-bold">Thank you</h2>
+            <p className="mt-2 text-[var(--muted)]">Your words mean a lot to us. We'll show them exactly as you chose.</p>
+            <a href="/" className="btn btn-ghost mt-6">Back to BitSecureX Growth</a>
+          </div>
+        ) : (
+          <form name="growth-testimonial" onSubmit={submit} className="glass glow mt-10 p-6 md:p-8 grid gap-5">
+            <div className="grid md:grid-cols-2 gap-5">
+              <label className="text-[14px] font-medium">Your name<input required name="name" className="field" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
+              <label className="text-[14px] font-medium">Business or type of business<input required name="business" className="field" placeholder="e.g. Painting company, UK" value={f.business} onChange={(e) => setF({ ...f, business: e.target.value })} /></label>
+            </div>
+            <div>
+              <p className="text-[14px] font-medium">Rating</p>
+              <div className="mt-2 flex gap-1.5" role="radiogroup" aria-label="Rating">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button type="button" key={n} role="radio" aria-checked={f.rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} onClick={() => setF({ ...f, rating: n })}>
+                    <Star className={`h-7 w-7 transition-colors ${n <= f.rating ? 'fill-[#2f7bff] text-[#2f7bff] drop-shadow-[0_0_8px_rgba(47,123,255,.6)]' : 'text-[#c5d3ea]'}`} />
+                  </button>
+                ))}
+              </div>
+            </div>
+            <label className="text-[14px] font-medium">Your experience<textarea required name="testimonial" rows={5} className="field" placeholder="What did we do, and what changed for your business?" value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} /></label>
+            <div>
+              <p className="text-[14px] font-medium">How should we show it?</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" className="chip" aria-pressed={f.show === 'anonymous'} onClick={() => setF({ ...f, show: 'anonymous' })}>First name and business type only</button>
+                <button type="button" className="chip" aria-pressed={f.show === 'named'} onClick={() => setF({ ...f, show: 'named' })}>Full name and business name</button>
+              </div>
+            </div>
+            <label className="flex gap-3 text-[14px] text-[var(--muted)]">
+              <input type="checkbox" required className="mt-1 h-4 w-4 accent-[#2f7bff]" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} />
+              I agree that BitSecureX Tech may publish this testimonial on its websites as chosen above.
+            </label>
+            <button type="submit" disabled={status === 'loading'} className="btn btn-blue justify-center disabled:opacity-70">{status === 'loading' ? 'Sending…' : 'Send my testimonial'}</button>
+            {status === 'error' && <p role="alert" className="text-[14px] text-red-600">That didn't send. Please try again.</p>}
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function displayName(r: Review) {
+  const first = r.name.trim().split(/\s+/)[0];
+  return r.company ? `${r.name}, ${r.company}` : `${first}${r.role ? `, ${r.role}` : ''}`;
+}
+
 type Mode = 'pick' | 'combined';
 
 export function GrowthPage() {
@@ -199,6 +283,14 @@ export function GrowthPage() {
   const [form, setForm] = useState({ name: '', email: '', store: '', whatsapp: '', currency: 'USD', budget: '', goal: 'More sales', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [proof, setProof] = useState<number | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const isTestimonial = typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '').endsWith('/testimonial');
+  useEffect(() => {
+    supabase.from('public_reviews').select('id,name,role,company,rating,text').eq('status', 'Approved').like('project', 'Growth testimonial%')
+      .order('created_at', { ascending: false }).limit(6)
+      .then(({ data }) => { if (data) setReviews(data as Review[]); }, () => {});
+  }, []);
   useEffect(() => {
     if (proof === null) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setProof(null); };
@@ -211,7 +303,7 @@ export function GrowthPage() {
     setMode('pick');
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   };
-  const toPlan = () => document.getElementById('plan')?.scrollIntoView({ behavior: 'smooth' });
+  const toPlan = () => { const el = document.getElementById('plan'); if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.location.href = '/#plan'; };
 
   const totals = useMemo(() => META_BOOSTS.reduce((a, b) => ({ views: a.views + b.views, reach: a.reach + b.reach, lpv: a.lpv + b.lpv }), { views: 0, reach: 0, lpv: 0 }), []);
 
@@ -257,16 +349,17 @@ export function GrowthPage() {
               BitSecureX <span className="text-[var(--blue)]">Growth</span>
             </a>
             <div className="hidden md:flex items-center gap-7 text-[14.5px] text-[var(--muted)]">
-              <a href="#audience" className="hover:text-[var(--ink)] transition-colors">Audience</a>
-              <a href="#results" className="hover:text-[var(--ink)] transition-colors">Results</a>
-              <a href="#strategies" className="hover:text-[var(--ink)] transition-colors">Strategies</a>
-              <a href="#budget" className="hover:text-[var(--ink)] transition-colors">Budget</a>
+              <a href="/#audience" className="hover:text-[var(--ink)] transition-colors">Audience</a>
+              <a href="/#results" className="hover:text-[var(--ink)] transition-colors">Results</a>
+              <a href="/#strategies" className="hover:text-[var(--ink)] transition-colors">Strategies</a>
+              <a href="/#budget" className="hover:text-[var(--ink)] transition-colors">Budget</a>
             </div>
             <button onClick={() => { trackEvent('cta_click', { link_text: 'Nav: Plan my campaign' }); toPlan(); }} className="btn btn-blue !py-2.5 !px-4 text-[14px] whitespace-nowrap"><span className="sm:hidden">Get a plan</span><span className="hidden sm:inline">Plan my campaign</span></button>
           </nav>
         </div>
       </header>
 
+      {isTestimonial ? <TestimonialPage /> : (<>
       {/* HERO */}
       <section className="bg-mesh relative -mt-[76px] pt-[120px] pb-20 md:pb-28">
         <div className="orb w-[420px] h-[420px] bg-[#7cc4ff]/40 -right-24 top-24" />
@@ -568,6 +661,48 @@ export function GrowthPage() {
         </div>
       </section>
 
+      {/* HOW IT WORKS */}
+      <section className="py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-5">
+          <h2 className="text-[34px] md:text-[44px] font-bold tracking-[-0.03em] leading-[1.08]">How it works.</h2>
+          <ol className="mt-10 grid md:grid-cols-3 gap-5">
+            {[
+              { t: 'Tell us your budget and goal', d: 'Pick your strategies or ask us to combine them. Two minutes, no call needed.' },
+              { t: 'Get your plan within 24 hours', d: 'Channels, audience, ad spend split, timeline and the targets we will report on.' },
+              { t: 'Launch and see weekly reports', d: 'Spend, traffic, orders and revenue every week, checked against your real store orders.' },
+            ].map((s2, i) => (
+              <li key={s2.t} className="glass lift p-6 relative">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-b from-[#3d86ff] to-[#1f5fe6] text-white font-bold shadow-[0_8px_22px_-8px_rgba(47,123,255,.9)]">{i + 1}</span>
+                <p className="mt-4 font-semibold text-[17px]">{s2.t}</p>
+                <p className="mt-1.5 text-[14.5px] text-[var(--muted)] leading-relaxed">{s2.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* CLIENT WORDS */}
+      {reviews.length > 0 && (
+        <section className="pb-20 md:pb-24">
+          <div className="mx-auto max-w-7xl px-5">
+            <h2 className="text-[30px] md:text-[38px] font-bold tracking-[-0.03em]">In our clients' words.</h2>
+            <div className="mt-8 grid md:grid-cols-3 gap-5">
+              {reviews.map((r) => (
+                <figure key={r.id} className="glass lift p-6 flex flex-col">
+                  <Quote className="h-6 w-6 text-[var(--blue)]" />
+                  <blockquote className="mt-3 text-[15.5px] leading-relaxed flex-1">{r.text}</blockquote>
+                  <figcaption className="mt-5 flex items-center justify-between gap-3">
+                    <span className="text-[14px] font-semibold">{displayName(r)}</span>
+                    <span className="flex">{Array.from({ length: r.rating }, (_, i) => <Star key={i} className="h-4 w-4 fill-[#2f7bff] text-[#2f7bff]" />)}</span>
+                  </figcaption>
+                  <p className="mt-2 text-[11.5px] font-medium text-[var(--blue2)] inline-flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5" /> Submitted by the client</p>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* BUDGET */}
       <section id="budget" className="py-20 md:py-28 bg-[linear-gradient(180deg,#f6f9ff,#eaf2ff)]">
         <div className="mx-auto max-w-7xl px-5">
@@ -669,6 +804,28 @@ export function GrowthPage() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section className="py-20 md:py-24">
+        <div className="mx-auto max-w-3xl px-5">
+          <h2 className="text-[30px] md:text-[38px] font-bold tracking-[-0.03em]">Questions, answered.</h2>
+          <div className="mt-8 grid gap-3">
+            {FAQS.map((f, i) => {
+              const open = openFaq === i;
+              return (
+                <div key={f.q} className="glass !rounded-2xl">
+                  <button type="button" aria-expanded={open} onClick={() => setOpenFaq(open ? null : i)} className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-[16px]">
+                    {f.q}<ChevronDown className={`h-5 w-5 shrink-0 text-[var(--blue)] transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+                  </button>
+                  <div className={`grid transition-[grid-template-rows] duration-300 ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                    <p className="overflow-hidden px-5 text-[15px] text-[var(--muted)] leading-relaxed"><span className="block pb-5">{f.a}</span></p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* PRIVACY */}
       <section className="py-20 bg-white/70 border-t border-[var(--line)]">
         <div className="mx-auto max-w-7xl px-5">
@@ -690,8 +847,10 @@ export function GrowthPage() {
         </div>
       </section>
 
+      </>)}
+
       {/* FOOTER */}
-      <footer className="glass-dark !rounded-none !border-x-0 !border-b-0 py-12">
+      <footer className="glass-dark !rounded-none !border-x-0 !border-b-0 py-12 pb-28 md:pb-12">
         <div className="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-6">
           <div>
             <p className="font-bold text-[17px] text-white">BitSecureX <span className="text-[var(--sky)]">Growth</span></p>
@@ -705,6 +864,13 @@ export function GrowthPage() {
           </div>
         </div>
       </footer>
+
+      {!isTestimonial && status !== 'success' && (
+        <div className="md:hidden fixed inset-x-3 bottom-3 z-40 glass !rounded-full flex gap-2 p-2 shadow-[0_18px_40px_-12px_rgba(18,80,214,.55)]">
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { link_text: 'Growth sticky bar' })} className="btn btn-ghost !py-3 flex-1 justify-center text-[14px]"><MessageSquare className="h-4 w-4" /> WhatsApp</a>
+          <button onClick={() => { trackEvent('cta_click', { link_text: 'Growth sticky bar: plan' }); toPlan(); }} className="btn btn-blue !py-3 flex-[1.4] justify-center text-[14px]">Get my plan <ArrowRight className="h-4 w-4" /></button>
+        </div>
+      )}
     </div>
   );
 }

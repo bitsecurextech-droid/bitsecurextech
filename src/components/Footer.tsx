@@ -28,6 +28,7 @@ const footerColumns = [
       { label: 'About Us', path: '/about' },
       { label: 'Portfolio', path: '/portfolio' },
       { label: 'Case Studies', path: '/case-studies' },
+      { label: 'Growth Network', path: '/growth' },
       { label: 'Careers', path: '/careers' },
       { label: 'Partners', path: '/partners' },
       { label: 'Contact', path: '/contact' },

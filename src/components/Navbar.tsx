@@ -61,6 +61,7 @@ const navLinks: DropdownLink[] = [
   ]},
   { label: 'Insights', path: '/blog', icon: Lightbulb, sub: [
     { label: 'Case Studies', path: '/case-studies', icon: FileText },
+    { label: 'Growth Network', path: '/growth', icon: Layers },
     { label: 'Blog', path: '/blog', icon: Newspaper },
     { label: 'Reports & Whitepapers', path: '/reports', icon: FileText },
   ]},
