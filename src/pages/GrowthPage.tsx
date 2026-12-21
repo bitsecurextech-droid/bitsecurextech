@@ -61,6 +61,13 @@ const META_BOOSTS = [
 // Weekly shape of organic clicks, redrawn from the Google Search Console chart (Mar–Jun 2024)
 const SEO_CURVE = [40, 38, 22, 20, 30, 55, 70, 80, 95, 105, 120, 150, 200, 320, 300, 340, 260, 380, 360, 400, 300, 420, 380, 400];
 
+const PROOF = [
+  { src: '/proof/meta-jewellery-campaigns.webp', w: 1100, h: 1160, title: 'Jewellery and watch store', note: 'Meta Ads, website-visitor campaigns, Mar 26 – Apr 25' },
+  { src: '/proof/shopify-store-sales.webp', w: 745, h: 408, title: 'Shopify store', note: 'Shopify Analytics: gross sales and orders fulfilled' },
+  { src: '/proof/seo-online-store.webp', w: 1018, h: 433, title: 'Online store SEO', note: 'Google Search Console, Mar – Jun 2024' },
+  { src: '/proof/seo-service-website.webp', w: 1011, h: 386, title: 'Service website SEO', note: 'Google Search Console, Nov 2024 – Nov 2025' },
+];
+
 const fmt = (n: number) => n.toLocaleString('en-GB');
 
 /* ------------------------------------------------------------------ */
@@ -189,6 +196,13 @@ export function GrowthPage() {
   const [showPlaybook, setShowPlaybook] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', store: '', whatsapp: '', currency: 'USD', budget: '', goal: 'More sales', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [proof, setProof] = useState<number | null>(null);
+  useEffect(() => {
+    if (proof === null) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setProof(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [proof]);
 
   const shown = useMemo(() => STRATEGIES.filter((s) => stageFilter === 'All' || s.stage === stageFilter), [stageFilter]);
   const toggle = (id: string) => {
@@ -354,7 +368,7 @@ export function GrowthPage() {
       <section id="results" className="py-20 md:py-28 relative bg-[linear-gradient(180deg,#eef4ff,#f6f9ff)]">
         <div ref={resRef} className="mx-auto max-w-7xl px-5">
           <h2 className="text-[34px] md:text-[44px] font-bold tracking-[-0.03em] leading-[1.08] max-w-2xl">Results from real campaigns.</h2>
-          <p className="mt-4 text-[17px] text-[var(--muted)] max-w-2xl">Numbers taken from the ad platforms and stores themselves. Clients are kept anonymous; the original reports are available to serious partners on request.</p>
+          <p className="mt-4 text-[17px] text-[var(--muted)] max-w-2xl">Numbers taken from the ad platforms and stores themselves. Clients are kept anonymous; the original screenshots are below.</p>
 
           <div className="mt-10 grid lg:grid-cols-3 gap-5">
             {/* Meta case */}
@@ -424,6 +438,40 @@ export function GrowthPage() {
           </div>
         </div>
       </section>
+
+      {/* PROOF GALLERY */}
+      <section id="proof" className="pb-20 md:pb-28 bg-[#f6f9ff]">
+        <div className="mx-auto max-w-7xl px-5">
+          <h3 className="text-[26px] md:text-[32px] font-bold tracking-[-0.02em]">The original screenshots</h3>
+          <p className="mt-2 text-[15px] text-[var(--muted)]">Straight from Meta, Shopify and Google. Tap any screenshot to see it full size.</p>
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PROOF.map((p, i) => (
+              <button key={p.src} type="button" onClick={() => { setProof(i); trackEvent('cta_click', { link_text: `Proof: ${p.title}` }); }}
+                className="glass lift text-left p-3 group">
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-white border border-[var(--line)]">
+                  <img src={p.src} alt={`${p.title}: ${p.note}`} width={p.w} height={p.h} loading="lazy" decoding="async"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
+                </div>
+                <p className="mt-3 px-1 font-semibold text-[15px]">{p.title}</p>
+                <p className="px-1 pb-1 text-[12.5px] text-[var(--muted)]">{p.note}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {proof !== null && (
+        <div role="dialog" aria-modal="true" aria-label={PROOF[proof].title} onClick={() => setProof(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1b33]/70 backdrop-blur-md p-4">
+          <figure onClick={(e) => e.stopPropagation()} className="glass max-h-[92vh] max-w-5xl w-full overflow-auto p-3">
+            <div className="flex items-center justify-between px-2 pb-2">
+              <figcaption className="text-[14px]"><b>{PROOF[proof].title}</b> <span className="text-[var(--muted)]">· {PROOF[proof].note}</span></figcaption>
+              <button autoFocus onClick={() => setProof(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full bg-white border border-[var(--line)] text-[18px]">×</button>
+            </div>
+            <img src={PROOF[proof].src} alt={`${PROOF[proof].title}: ${PROOF[proof].note}`} className="w-full h-auto rounded-xl bg-white" />
+          </figure>
+        </div>
+      )}
 
       {/* STRATEGIES */}
       <section id="strategies" className="py-20 md:py-28">
