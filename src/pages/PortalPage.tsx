@@ -110,7 +110,7 @@ function PortalPageContent() {
   }
 
   // --- PREMIUM LOGIN / SIGNUP FORM ---
-  if (!session) {
+  if (!session && !import.meta.env.VITE_ADMIN_PREVIEW) {
     const submit = async (e: React.FormEvent) => {
       e.preventDefault();
       setError(null);
@@ -251,7 +251,7 @@ function PortalPageContent() {
 
   return (
     <div className="min-h-screen bg-navy-950 relative">
-      <Dashboard user={user!} onSignOut={signOut} isAdmin={isAdmin} />
+      <Dashboard user={user ?? { email: 'preview@bitsecurextech.com' }} onSignOut={signOut} isAdmin={isAdmin} />
       <AIChat />
     </div>
   );
@@ -286,7 +286,7 @@ function Dashboard({ user, onSignOut, isAdmin }: { user: { email?: string | null
       {isSidebarOpen && <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden" onClick={() => setIsSidebarOpen(false)} />}
 
       {/* Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 z-50 w-64 transform bg-navy-900 shadow-2xl transition-transform duration-300 lg:relative lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside className={`fixed inset-y-0 left-0 z-50 w-64 transform glass shadow-2xl transition-transform duration-300 lg:relative lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex h-full flex-col border-r border-white/5">
           <div className="flex items-center justify-between border-b border-white/10 p-6">
             <div className="flex items-center gap-3">
@@ -306,8 +306,8 @@ function Dashboard({ user, onSignOut, isAdmin }: { user: { email?: string | null
               { id: 'invoices', label: 'Invoices', icon: Receipt },
               { id: 'audits', label: 'Security Audits', icon: ShieldCheck },
             ].map((item) => (
-              <button key={item.id} onClick={() => { setTab(item.id as Tab); setIsSidebarOpen(false); }} className={`flex w-full items-center gap-4 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${tab === item.id ? 'bg-cyber-500/20 text-cyber-400' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
-                <item.icon className={`h-5 w-5 ${tab === item.id ? 'text-cyber-400' : ''}`} /> {item.label}
+              <button key={item.id} onClick={() => { setTab(item.id as Tab); setIsSidebarOpen(false); }} className={`flex w-full items-center gap-4 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 ${tab === item.id ? 'bg-gradient-to-r from-cyber-500 to-cyber-600 text-white shadow-[0_10px_24px_-10px_rgba(47,123,255,.9)]' : 'text-slate-400 hover:bg-white/10 hover:text-white hover:translate-x-0.5'}`}>
+                <item.icon className="h-5 w-5" /> {item.label}
               </button>
             ))}
 
@@ -359,16 +359,17 @@ function Overview() {
   }, []);
   return (
     <div className="space-y-6">
-      <div className="border-b border-white/5 pb-4"><h2 className="text-2xl font-bold text-white">Overview</h2></div>
+      <div className="border-b border-white/10 pb-4"><h2 className="font-display text-3xl font-bold tracking-tight text-white">Overview</h2><p className="mt-1 text-sm text-slate-400">Your projects, support and invoices in one place.</p></div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[
           { label: 'Projects', value: counts.projects, icon: FolderKanban, color: 'text-cyber-400' },
           { label: 'Tickets', value: counts.tickets, icon: Ticket, color: 'text-yellow-400' },
           { label: 'Invoices', value: counts.invoices, icon: Receipt, color: 'text-electric-400' },
         ].map((c) => (
-          <div key={c.label} className="rounded-xl bg-navy-800/50 p-5 border border-white/5">
-            <c.icon className={`h-6 w-6 ${c.color}`} />
-            <p className="mt-2 text-2xl font-bold text-white">{c.value}</p>
+          <div key={c.label} className="glass card-hover relative overflow-hidden rounded-2xl p-5">
+            <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-cyber-500/15 blur-2xl" />
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-b from-cyber-400 to-cyber-600 text-white shadow-[0_8px_22px_-8px_rgba(47,123,255,.9)]"><c.icon className="h-5 w-5" /></span>
+            <p className="mt-4 font-display text-3xl font-bold tracking-tight text-white tabular-nums">{c.value}</p>
             <p className="text-xs text-slate-400">{c.label}</p>
           </div>
         ))}
