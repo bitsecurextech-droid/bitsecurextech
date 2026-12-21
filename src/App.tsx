@@ -49,6 +49,7 @@ import { MaintenancePage } from './pages/MaintenancePage';
 const PrivacyPolicyPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage })));
 const PromoPopup = lazy(() => import('./components/PromoPopup').then((m) => ({ default: m.PromoPopup })));
 const CookieConsent = lazy(() => import('./components/CookieConsent').then((m) => ({ default: m.CookieConsent })));
+const GrowthPage = lazy(() => import('./pages/GrowthPage').then((m) => ({ default: m.GrowthPage })));
 const ChristmasPromoPage = lazy(() => import('./pages/ChristmasPromoPage').then((m) => ({ default: m.ChristmasPromoPage })));
 const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.TermsPage })));
 const GHLPage = lazy(() => import('./pages/GHLPage').then((m) => ({ default: m.GHLPage })));
@@ -150,6 +151,19 @@ function App() {
     return (
       <ErrorBoundary>
         <MaintenancePage message={maintenanceMessage} />
+      </ErrorBoundary>
+    );
+  }
+
+  // Growth network page: standalone on growth.bitsecurextech.com (and /growth on the main site)
+  const isGrowthHost = typeof window !== 'undefined' && window.location.hostname.startsWith('growth.');
+  if (path === '/growth' || (isGrowthHost && path !== '/privacy-policy' && path !== '/terms')) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div className="min-h-screen bg-[#f6f9ff]" />}>
+          <GrowthPage />
+          <CookieConsent />
+        </Suspense>
       </ErrorBoundary>
     );
   }

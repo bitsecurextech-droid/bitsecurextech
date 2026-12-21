@@ -10,7 +10,7 @@ import { trackEvent } from '../lib/analytics';
 const OFFER_END = new Date('2027-01-10T23:59:59Z');
 const DEALS_URL = 'https://deals.bitsecurextech.com/?utm_source=bitsecurextech&utm_medium=popup&utm_campaign=newyear';
 const SEEN_KEY = 'bsx-promo-popup-seen';
-const HIDDEN_ON = ['/christmas', '/portal', '/admin', '/dashboard', '/privacy-policy', '/privacy', '/terms', '/terms-of-service'];
+const HIDDEN_ON = ['/christmas', '/growth', '/portal', '/admin', '/dashboard', '/privacy-policy', '/privacy', '/terms', '/terms-of-service'];
 
 const CSS = `
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 300 900; font-display: swap; src: url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2'); }
@@ -38,7 +38,7 @@ const CSS = `
 function shouldShow() {
   if (typeof window === 'undefined') return false;
   if (Date.now() > OFFER_END.getTime()) return false;
-  if (window.location.hostname.startsWith('deals.')) return false;
+  if (window.location.hostname.startsWith('deals.') || window.location.hostname.startsWith('growth.')) return false;
   const p = window.location.pathname;
   if (HIDDEN_ON.some((h) => p === h || p.startsWith(h + '/'))) return false;
   try { if (sessionStorage.getItem(SEEN_KEY)) return false; } catch { /* storage blocked: still show */ }
