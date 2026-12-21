@@ -118,17 +118,17 @@ export function useScrollProgress() {
 export function useTheme() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('theme');
+      const stored = localStorage.getItem('bsx-theme');
       if (stored === 'light' || stored === 'dark') return stored;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      return 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   const toggle = () => {
     setTheme((prev) => {
       const newTheme = prev === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', newTheme);
+      localStorage.setItem('bsx-theme', newTheme);
       if (newTheme === 'light') {
         document.documentElement.classList.add('light');
         document.documentElement.classList.remove('dark');

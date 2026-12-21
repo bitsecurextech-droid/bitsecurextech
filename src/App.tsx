@@ -229,7 +229,7 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <div className="relative min-h-screen">
+      <div className="site relative min-h-screen">
         <Background />
         <ParticleBackground />
         <CustomCursor />

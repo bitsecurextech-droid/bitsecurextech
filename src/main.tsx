@@ -8,6 +8,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import App from './App';
 import { initSiteTracking } from './lib/analytics';
 import './index.css';
+import './styles/theme-glass.css';
 
 initSiteTracking();
 

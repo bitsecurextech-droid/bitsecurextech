@@ -18,6 +18,7 @@
 
     <script>if (location.hostname.indexOf('deals.') === 0 || location.pathname === '/christmas') { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = '/fonts/fraunces-latin-wght-normal.woff2'; document.head.appendChild(l); }</script>
     <!-- ✅ CRITICAL CSS (Inlined) -->
+    <script>try{var t=localStorage.getItem('bsx-theme')||'light';document.documentElement.classList.add(t);}catch(e){document.documentElement.classList.add('light');}</script>
     <style>
       @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -33,6 +34,7 @@
         -moz-osx-font-smoothing: grayscale;
       }
       #root { min-height: 100vh; }
+      html.light body { background-color: #f6f9ff; color: #0b1b33; }
       .container-x { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
       .gradient-text { background: linear-gradient(135deg, #00e676, #00b0ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
       .btn-primary {
@@ -53,7 +55,7 @@
     </style>
 
     <!-- ✅ PRIMARY META TAGS -->
-    <meta name="theme-color" content="#0a0a1a" />
+    <meta name="theme-color" content="#f6f9ff" />
     <link rel="canonical" href="https://bitsecurextech.com/" />
     <meta name="description" content="Web development, cybersecurity, AI automation, and cloud solutions for businesses worldwide." />
     <meta name="robots" content="index, follow" />
@@ -164,7 +166,7 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FJ8J67L"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="root"><section id="hero-shell" class="relative overflow-hidden bg-navy-950 pt-32 pb-12 lg:pt-40 lg:pb-16"><div class="container-x px-5 sm:px-8 lg:px-12"><div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]"><div><span class="eyebrow"><span class="h-1.5 w-1.5 rounded-full bg-electric-500"></span>Global Technology Partner</span><h1 class="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">WE BUILD <span class="gradient-text">POWERFUL</span> DIGITAL SOLUTIONS.</h1><p class="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">From business websites and custom applications to cybersecurity, AI automation, and trading bots, BitSecureX Tech helps businesses grow, scale, and stay secure.</p><div class="mt-8 flex flex-wrap gap-3"><span class="btn-primary">Get A Free Quote</span></div><div class="mt-8 h-[76px]"></div></div><div class="hidden lg:block"><div class="h-[500px]"></div></div></div><div class="mt-12 h-[106px]"></div></div></section></div>
+    <div id="root"><div class="site"><section id="hero-shell" class="relative overflow-hidden bg-navy-950 pt-32 pb-12 lg:pt-40 lg:pb-16"><div class="container-x px-5 sm:px-8 lg:px-12"><div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]"><div><span class="eyebrow"><span class="h-1.5 w-1.5 rounded-full bg-electric-500"></span>Global Technology Partner</span><h1 class="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">WE BUILD <span class="gradient-text">POWERFUL</span> DIGITAL SOLUTIONS.</h1><p class="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">From business websites and custom applications to cybersecurity, AI automation, and trading bots, BitSecureX Tech helps businesses grow, scale, and stay secure.</p><div class="mt-8 flex flex-wrap gap-3"><span class="btn-primary">Get A Free Quote</span></div><div class="mt-8 h-[76px]"></div></div><div class="hidden lg:block"><div class="h-[500px]"></div></div></div><div class="mt-12 h-[106px]"></div></div></section></div></div>
     <script>if (location.pathname !== '/' || location.hostname.indexOf('deals.') === 0 || location.hostname.indexOf('growth.') === 0) { var h = document.getElementById('hero-shell'); if (h) h.remove(); }</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>

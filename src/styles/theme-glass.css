@@ -1,0 +1,151 @@
+/* =====================================================================
+   BitSecureX glass theme
+   Light (default): blue and white glass. Dark: navy with blue glass.
+   Scoped to .site so standalone pages (growth, deals) keep their own look.
+   ===================================================================== */
+
+/* ---------- Shared: glossy buttons and glass in BOTH themes ---------- */
+.site .btn-primary {
+  background: linear-gradient(180deg, #3d86ff, #1f5fe6);
+  color: #fff;
+  border-radius: 9999px;
+  box-shadow: 0 10px 28px -10px rgba(47, 123, 255, .85), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+}
+.site .btn-primary:hover {
+  background: linear-gradient(180deg, #4b8fff, #2466ee);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px -10px rgba(47, 123, 255, .95), 0 0 0 6px rgba(47, 123, 255, .12);
+}
+.site .btn-ghost, .site .btn-ghost-dark, .site .btn-primary-outline { border-radius: 9999px; }
+.site .btn-ghost:hover, .site .btn-ghost-dark:hover, .site .btn-primary-outline:hover { transform: translateY(-2px); }
+
+.site .glass, .site .glass-strong {
+  border-color: rgba(124, 196, 255, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 24px 60px -30px rgba(18, 80, 214, .55);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+}
+.site .card-hover:hover, .site a.glass:hover, .site button.glass:hover {
+  box-shadow: 0 28px 60px -24px rgba(47, 123, 255, .55), 0 0 0 1px rgba(47, 123, 255, .3);
+}
+.site .gradient-text {
+  background: linear-gradient(120deg, #7cc4ff 0%, #3d86ff 55%, #9fd2ff 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* ---------- LIGHT THEME ---------- */
+html.light body { background: #f6f9ff; color: #0b1b33; }
+html.light ::-webkit-scrollbar-track { background: #eef4ff; }
+html.light ::-webkit-scrollbar-thumb { background: linear-gradient(#7cc4ff, #2f7bff); }
+
+/* Page backdrop and dark surfaces become soft blue-white */
+html.light .site .bg-navy-950,
+html.light .site .bg-navy-900,
+html.light .site .section-dark,
+html.light .site .section-dark-alt {
+  background-color: #f6f9ff;
+  background-image: radial-gradient(900px 480px at 85% -10%, rgba(47,123,255,.12), transparent 60%),
+                    radial-gradient(700px 420px at -10% 30%, rgba(124,196,255,.16), transparent 60%);
+}
+html.light .site .bg-navy-800,
+html.light .site .bg-navy-700,
+html.light .site .bg-navy-600,
+html.light .site .section-navy { background-color: #eef4ff; }
+html.light .site .section-white { background-color: #ffffff; }
+html.light .site .section-light { background-color: #f6f9ff; }
+html.light .site .bg-grid {
+  background-image: linear-gradient(rgba(47,123,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(47,123,255,.06) 1px, transparent 1px);
+}
+html.light .site .bg-radial-glow { opacity: .5; }
+
+/* Dark gradient sections and banners become light */
+html.light .site section[class*="bg-gradient-"][class*="navy"] {
+  background-image: radial-gradient(800px 420px at 50% -10%, rgba(47,123,255,.12), transparent 60%), linear-gradient(180deg, #f6f9ff, #eef4ff);
+}
+html.light .site div[class*="bg-gradient-"][class*="navy"]:not(.absolute):not(:where(footer *)) {
+  background-image: linear-gradient(135deg, rgba(124,196,255,.28), rgba(255,255,255,.85) 45%, rgba(47,123,255,.16));
+  border-color: rgba(47,123,255,.22);
+  box-shadow: inset 0 1px 0 #fff, 0 30px 70px -30px rgba(47,123,255,.55);
+}
+html.light .site .section-title-light { color: #0b1b33; }
+
+/* Glass cards */
+html.light .site .glass,
+html.light .site .glass-strong,
+html.light .site .bg-navy-800\/50,
+html.light .site .bg-navy-800\/90,
+html.light .site .card-white,
+html.light .site .card-light,
+html.light .site .glass-light {
+  background: rgba(255, 255, 255, .66);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 20px 50px -26px rgba(18, 80, 214, .38), 0 2px 6px rgba(11, 27, 51, .04);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+html.light .site .glass:hover,
+html.light .site .card-white:hover,
+html.light .site .card-hover:hover {
+  border-color: rgba(47, 123, 255, .35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 28px 60px -24px rgba(47, 123, 255, .5);
+}
+html.light .site .bg-white\/5,
+html.light .site .bg-white\/10,
+html.light .site .bg-white\/20 { background-color: rgba(255, 255, 255, .72); }
+html.light .site .bg-navy-950\/50 { background-color: rgba(255,255,255,.7); }
+html.light .site .border-white\/5,
+html.light .site .border-white\/10,
+html.light .site .border-white\/15,
+html.light .site .border-white\/20,
+html.light .site .border-white\/30 { border-color: rgba(47, 123, 255, .14); }
+
+/* Text: anything that was light-on-dark becomes ink, except on coloured or image backgrounds */
+html.light .site :is(.text-white, .text-slate-100, .text-slate-200):not(:where(
+  .keep-dark, .btn-primary, .gradient-cyber, footer, [class*="bg-cyber-5"], [class*="bg-cyber-6"], [class*="bg-cyber-7"],
+  [class*="bg-gradient-"]:not([class*="navy"]), [class*="bg-electric"], [class*="bg-black"], [class*="bg-red-"], [class*="bg-green-"],
+  [class*="bg-emerald-"], [class*="bg-blue-"], [class*="bg-purple-"], [class*="bg-orange-"], [class*="bg-amber-"],
+  [class*="bg-rose-"], [class*="bg-pink-"], [class*="bg-indigo-"], [class*="bg-violet-"], [class*="bg-teal-"],
+  [class*="bg-[#"], .bg-navy-950\/80, .bg-navy-950\/90, .bg-navy-950\/95, .bg-slate-900
+), :where(
+  .keep-dark, .btn-primary, .gradient-cyber, footer, [class*="bg-cyber-5"], [class*="bg-cyber-6"], [class*="bg-cyber-7"],
+  [class*="bg-gradient-"]:not([class*="navy"]), [class*="bg-electric"], [class*="bg-black"], [class*="bg-red-"], [class*="bg-green-"],
+  [class*="bg-emerald-"], [class*="bg-blue-"], [class*="bg-purple-"], [class*="bg-orange-"], [class*="bg-amber-"],
+  [class*="bg-rose-"], [class*="bg-pink-"], [class*="bg-indigo-"], [class*="bg-violet-"], [class*="bg-teal-"],
+  [class*="bg-[#"], .bg-navy-950\/80, .bg-navy-950\/90, .bg-navy-950\/95, .bg-slate-900
+) *) { color: #0b1b33; }
+
+html.light .site :is(.text-slate-300, .text-slate-400, .text-slate-500, .text-gray-400):not(:where(
+  footer, .keep-dark, [class*="bg-black"], .bg-navy-950\/80, .bg-navy-950\/90, .bg-navy-950\/95, [class*="bg-gradient-"]:not([class*="navy"]), .btn-primary
+) *):not(:where(footer, .keep-dark)) { color: #52627d !important; }
+
+html.light .site :is(.text-cyber-200, .text-cyber-300, .text-cyber-400):not(:where(footer, .keep-dark, [class*="bg-black"], .bg-navy-950\/80, [class*="bg-gradient-"]:not([class*="navy"])) *) { color: #1d5ad8; }
+html.light .site :is(.text-electric-300, .text-electric-400, .text-electric-500):not(:where(footer, .keep-dark, [class*="bg-black"], .bg-navy-950\/80, [class*="bg-gradient-"]:not([class*="navy"])) *) { color: #0a8a50; }
+
+html.light .site .gradient-text {
+  background: linear-gradient(120deg, #1250d6 0%, #2f7bff 55%, #2f9bff 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+html.light .site .eyebrow { background: rgba(255,255,255,.75); border-color: rgba(47,123,255,.22); color: #1250d6; box-shadow: 0 6px 18px -10px rgba(47,123,255,.5); }
+
+/* Buttons and fields */
+html.light .site .btn-ghost {
+  background: rgba(255,255,255,.8); color: #0b1b33; border-color: rgba(47,123,255,.2);
+  box-shadow: 0 8px 22px -14px rgba(47,123,255,.6);
+}
+html.light .site .btn-ghost:hover { border-color: rgba(47,123,255,.5); color: #1250d6; background: #fff; }
+html.light .site .input-field {
+  background: rgba(255,255,255,.9); color: #0b1b33; border-color: #dbe6f7;
+}
+html.light .site .input-field::placeholder { color: #8796ad; }
+html.light .site .input-field:focus { border-color: #2f7bff; box-shadow: 0 0 0 4px rgba(47,123,255,.15); }
+html.light .site select.input-field option { color: #0b1b33; background: #fff; }
+
+/* Old rules forced light greys inside dark sections; keep them for dark mode only */
+html.light .site :is(.section-dark, .section-dark-alt, .section-navy, .glass, .glass-strong) :is(.text-slate-400, .text-slate-500) { color: #52627d !important; }
+
+/* Footer stays deep navy glass in both themes for contrast */
+html.light .site footer { background: linear-gradient(160deg, #0d2350, #071533) !important; }
+
+/* ---------- DARK THEME polish ---------- */
+html.dark .site .glass, html.dark .site .glass-strong { background-color: rgba(10, 22, 52, .62); }
+html.dark .site .bg-navy-800\/50 { border-color: rgba(124,196,255,.14); }
