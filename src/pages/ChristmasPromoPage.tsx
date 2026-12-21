@@ -16,9 +16,9 @@ const WHATSAPP = 'https://wa.me/447453402487?text=' + encodeURIComponent("Hi Bit
 
 // Client links: add a URL to show a name as a link (empty = plain text)
 const clients: { name: string; url: string }[] = [
-  { name: 'Yemwave', url: '' },
+  { name: 'Yemwave', url: 'https://yemwave.com/' },
   { name: 'Ghost Shell', url: 'https://ghostshellops.com' },
-  { name: 'Growzaar Creator', url: '' },
+  { name: 'Growzaar Creator', url: 'https://www.growzaarcreator.com/' },
   { name: 'Orbit Finance', url: 'https://theorbit-finance.onrender.com' },
   { name: 'Building Blocks Academy', url: 'https://building-blocks-academy.vercel.app' },
   { name: 'Shopify Partner', url: `${'https://bitsecurextech.com'}/shopify-stores` },
