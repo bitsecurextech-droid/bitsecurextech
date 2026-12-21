@@ -206,15 +206,20 @@ export function GrowthPage() {
     const names = STRATEGIES.filter((s) => picked.includes(s.id)).map((s) => s.name);
     const strategyText = mode === 'combined' || names.length === 0 ? 'Recommend a combined strategy' : names.join(', ');
     const budget = `${form.currency} ${form.budget}`;
-    const { error } = await supabase.from('contact_leads').insert({
-      name: form.name, email: form.email, company: form.store,
-      service: 'Growth campaign plan',
-      message: `Budget: ${budget}\nGoal: ${form.goal}\nStrategies: ${strategyText}\nWhatsApp: ${form.whatsapp || '-'}\n\n${form.message}`,
-    });
-    await sendTelegram(formatLeadMessage('Growth Campaign Request', {
+    try {
+      const { error } = await supabase.from('contact_leads').insert({
+        name: form.name, email: form.email, company: form.store,
+        service: 'Growth campaign plan',
+        message: `Budget: ${budget}\nGoal: ${form.goal}\nStrategies: ${strategyText}\nWhatsApp: ${form.whatsapp || '-'}\n\n${form.message}`,
+      });
+      if (error) throw error;
+    } catch {
+      setStatus('error');
+      return;
+    }
+    void sendTelegram(formatLeadMessage('Growth Campaign Request', {
       name: form.name, email: form.email, store: form.store, whatsapp: form.whatsapp, budget, goal: form.goal, strategies: strategyText, message: form.message,
     }));
-    if (error) { setStatus('error'); return; }
     setStatus('success');
     trackEvent('generate_lead', { form_name: 'Growth plan', budget, strategies: strategyText });
   };

@@ -9,8 +9,12 @@ const CHAT_ID = '7871693909';
 
 export async function sendTelegram(message: string): Promise<void> {
   try {
+    // Never let a slow or blocked Telegram call hold up a form
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
     await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
+      signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chat_id: CHAT_ID,
@@ -18,6 +22,7 @@ export async function sendTelegram(message: string): Promise<void> {
         parse_mode: 'HTML',
       }),
     });
+    clearTimeout(timer);
   } catch {
     // Silent fail — don't block form submission
   }
