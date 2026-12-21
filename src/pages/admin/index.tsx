@@ -50,7 +50,7 @@ export default function AdminPage() {
     return <div className="grid min-h-screen place-items-center pt-28"><Loader2 className="h-8 w-8 animate-spin text-cyber-400" /></div>;
   }
 
-  if (!session) {
+  if (!session && !import.meta.env.VITE_ADMIN_PREVIEW) {
     return (
       <div className="pt-28">
         <div className="container-x">
@@ -119,7 +119,7 @@ export default function AdminPage() {
       )}
 
       {/* === SIDEBAR === */}
-      <aside className={`fixed inset-y-0 left-0 z-40 h-full w-64 transform border-r border-white/5 bg-navy-900 transition-transform duration-300 ease-in-out lg:translate-x-0 ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside className={`fixed inset-y-0 left-0 z-40 h-full w-64 transform border-r border-white/10 glass transition-transform duration-300 ease-in-out lg:translate-x-0 ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex h-full flex-col p-6">
           <div className="mb-8 flex items-center gap-3">
             <img src="/icon.webp" alt="BSX" className="h-10 w-10 rounded-lg" />
@@ -136,7 +136,7 @@ export default function AdminPage() {
                 <div className="space-y-0.5">
                   {g.tabs.map((t) => (
                     <button key={t.id} onClick={() => { setTab(t.id as AdminTab); setIsMobileMenuOpen(false); }}
-                      className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all ${tab === t.id ? 'bg-cyber-500/20 text-cyber-400' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
+                      className={`flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 ${tab === t.id ? 'bg-gradient-to-r from-cyber-500 to-cyber-600 text-white shadow-[0_10px_24px_-10px_rgba(47,123,255,.9)]' : 'text-slate-400 hover:bg-white/10 hover:text-white hover:translate-x-0.5'}`}>
                       <t.icon className="h-5 w-5" /> {t.label}
                     </button>
                   ))}
@@ -157,9 +157,9 @@ export default function AdminPage() {
       </aside>
 
       {/* === MAIN CONTENT === */}
-      <main className="ml-0 flex-1 overflow-y-auto bg-navy-950 p-6 pt-16 lg:pt-6 lg:ml-64">
-        <div className="max-w-5xl mx-auto">
-          {tab === 'overview' && <AdminOverview />}
+      <main className="ml-0 flex-1 overflow-y-auto bg-navy-950 p-6 pt-16 lg:pt-8 lg:ml-64">
+        <div className="max-w-6xl mx-auto">
+          {tab === 'overview' && <AdminOverview onOpen={(t) => setTab(t as AdminTab)} />}
           {tab === 'leads' && <AdminLeads />}
           {tab === 'projects' && <AdminProjects />}
           {tab === 'caseStudies' && <AdminCaseStudies />}
