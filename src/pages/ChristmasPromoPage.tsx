@@ -19,7 +19,7 @@ const clients: { name: string; url: string }[] = [
   { name: 'Yemwave', url: '' },
   { name: 'Ghost Shell', url: 'https://ghostshellops.com' },
   { name: 'Growzaar Creator', url: '' },
-  { name: 'Orbit Finance', url: '' },
+  { name: 'Orbit Finance', url: 'https://theorbit-finance.onrender.com' },
   { name: 'Building Blocks Academy', url: 'https://building-blocks-academy.vercel.app' },
   { name: 'Shopify Partner', url: `${'https://bitsecurextech.com'}/shopify-stores` },
 ];
