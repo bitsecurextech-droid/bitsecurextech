@@ -47,6 +47,7 @@ const BugBountyPage = lazy(() => import('./pages/BugBountyPage').then((m) => ({ 
 const CalculatorPage = lazy(() => import('./pages/CalculatorPage').then((m) => ({ default: m.CalculatorPage })));
 import { MaintenancePage } from './pages/MaintenancePage';
 const PrivacyPolicyPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage })));
+const PromoPopup = lazy(() => import('./components/PromoPopup').then((m) => ({ default: m.PromoPopup })));
 const CookieConsent = lazy(() => import('./components/CookieConsent').then((m) => ({ default: m.CookieConsent })));
 const ChristmasPromoPage = lazy(() => import('./pages/ChristmasPromoPage').then((m) => ({ default: m.ChristmasPromoPage })));
 const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.TermsPage })));
@@ -229,6 +230,7 @@ function App() {
         <Suspense fallback={null}>
           <AIChat />
           <CookieConsent />
+          <PromoPopup />
         </Suspense>
       </div>
     </ErrorBoundary>
