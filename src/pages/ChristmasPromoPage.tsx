@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Check, ChevronDown, Loader2, Lock, MessageCircle, ShieldCheck, ShoppingBag, Globe2 } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Loader2, Lock, MessageCircle, ShieldCheck, ShoppingBag, Globe2, TrendingUp } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { supabase } from '../lib/supabase';
 import { sendTelegram, formatLeadMessage } from '../lib/telegram';
@@ -374,6 +374,20 @@ export function ChristmasPromoPage() {
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="#claim" className="btn-gold text-[17px]">Claim {DISCOUNT} off <ArrowRight className="h-5 w-5" /></a>
           <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-glass"><MessageCircle className="h-5 w-5" /> Ask on WhatsApp</a>
+        </div>
+      </section>
+
+      {/* ===== GROWTH (short cross-link) ===== */}
+      <section className="px-5 pb-20 sm:px-8">
+        <div className="hairline mx-auto flex max-w-6xl flex-col items-start gap-6 rounded-[28px] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex gap-5">
+            <TrendingUp className="mt-1 h-9 w-9 shrink-0 text-[var(--gold)]" />
+            <div>
+              <h2 className="serif text-2xl font-semibold sm:text-3xl">Already have a store? Get more sales.</h2>
+              <p className="mt-2 max-w-2xl text-[var(--mist)]">Reach 800,000+ shoppers with ads, email, SEO and communities. Name your budget, pick your strategies, get a plan in 24 hours.</p>
+            </div>
+          </div>
+          <a href="https://growth.bitsecurextech.com/?utm_source=deals&utm_medium=section&utm_campaign=growth" onClick={() => trackEvent('cta_click', { link_text: 'Promo: Grow my sales' })} className="btn-gold shrink-0">Grow my sales <ArrowRight className="h-5 w-5" /></a>
         </div>
       </section>
 
