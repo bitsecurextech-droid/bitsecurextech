@@ -53,6 +53,7 @@ const GrowthPage = lazy(() => import('./pages/GrowthPage').then((m) => ({ defaul
 const ChristmasPromoPage = lazy(() => import('./pages/ChristmasPromoPage').then((m) => ({ default: m.ChristmasPromoPage })));
 const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.TermsPage })));
 const GHLPage = lazy(() => import('./pages/GHLPage').then((m) => ({ default: m.GHLPage })));
+const KajabiPage = lazy(() => import('./pages/KajabiPage').then((m) => ({ default: m.KajabiPage })));
 
 const PortalPage = lazy(() => import('./pages/PortalPage').then((m) => ({ default: m.PortalPage })));
 const AdminPage = lazy(() => import('./pages/admin'));
@@ -224,6 +225,7 @@ function App() {
   else if (path === '/disclosure') PageComponent = DisclosurePage;
   else if (path === '/bug-bounty') PageComponent = BugBountyPage;
   else if (path === '/gohighlevel') PageComponent = GHLPage;
+  else if (path === '/kajabi') PageComponent = KajabiPage;
   else if (path === '/privacy-policy' || path === '/privacy') PageComponent = PrivacyPolicyPage;
   else if (path === '/terms' || path === '/terms-of-service') PageComponent = TermsPage;
 

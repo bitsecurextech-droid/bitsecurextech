@@ -8,6 +8,7 @@ import {
   Store, Tags, Rocket,
   Users, UserCheck, Briefcase, Handshake, Lightbulb, Newspaper,
   ShieldAlert, Gauge, Tag, Mail, type LucideIcon,
+  GraduationCap,
 } from 'lucide-react';
 
 // ============================================================
@@ -34,6 +35,7 @@ const navLinks: DropdownLink[] = [
     { group: 'Technology', label: 'Software Solutions', path: '/software-solutions', icon: Layers },
     { group: 'Technology', label: 'AI & Automation', path: '/ai-automation', icon: Bot },
     { group: 'Technology', label: 'GoHighLevel (GHL)', path: '/gohighlevel', icon: Rocket },
+  { group: 'Technology', label: 'Kajabi', path: '/kajabi', icon: GraduationCap },
     { group: 'Technology', label: 'Cloud Solutions', path: '/cloud-solutions', icon: Cloud },
     { group: 'Technology', label: 'Mobile App Dev', path: '/mobile-app-development', icon: Smartphone },
     { group: 'Marketing', label: 'Digital Marketing', path: '/digital-marketing', icon: Megaphone },
